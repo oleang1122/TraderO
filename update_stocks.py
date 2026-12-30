@@ -33,6 +33,32 @@ def add_new_sp500(want):
         print("::warning::โหลดรายชื่อ S&P 500 ไม่ได้", e)
 
 
+THAI = "https://raw.githubusercontent.com/lumduan/thai-securities-data/main/thai_securities_market_{}_th.json"
+
+
+def thai_name(n):
+    n = re.sub(r"\s+", " ", n).strip()
+    # กองอสังหาฯ ทรัสต์ และกองโครงสร้างพื้นฐาน แยกจากกองทุน ETF
+    if n.startswith("กอง"):
+        return "ทรัสต์/กองอสังหาฯ " + n
+    return re.sub(r"\s*(จำกัด)?\s*\(\s*มหาชน\s*\)$", "", re.sub(r"^บริษัท\s*", "", n)).strip()
+
+
+def add_new_thai(want):
+    """เติมหุ้นที่เพิ่งเข้าตลาด SET และ mai ให้เอง"""
+    try:
+        rows = []
+        for m in ("set", "mai"):
+            rows += json.loads(urllib.request.urlopen(THAI.format(m), timeout=30).read().decode("utf-8"))
+        ok = [r for r in rows if re.fullmatch(r"[A-Za-z0-9.&-]{1,15}", r["symbol"])]
+        if not 700 <= len(ok) <= 1300:
+            raise ValueError("รายชื่อผิดปกติ")
+        for r in ok:
+            want.setdefault(("th", r["symbol"].upper()), thai_name(r["name"]))
+    except Exception as e:
+        print("::warning::โหลดรายชื่อหุ้นไทยไม่ได้", e)
+
+
 def bars(df, market):
     _, tz, close = MARKET[market]
     now = dt.datetime.now(ZoneInfo(tz))
@@ -56,6 +82,7 @@ def main():
         return  # รอบนี้สแกนคริปโตอย่างเดียว
     want = read_list()
     add_new_sp500(want)
+    add_new_thai(want)
     # รอบเย็นดึงเฉพาะหุ้นไทย รอบเช้าดึงเฉพาะหุ้นสหรัฐ กดรันเองดึงทั้งคู่
     cron = os.environ.get("CRON", "")
     todo = ["th"] if cron.startswith("17 11") else ["us"] if cron.startswith("37 22") else ["th", "us"]
@@ -65,6 +92,7 @@ def main():
     except (OSError, ValueError, KeyError):
         old, up = {}, {}
     good = 0
+    tv = {(x["m"], x["s"]): x.get("tv") for x in old.get("list", [])}
     for m in todo:
         suffix, all_ = MARKET[m][0], [s for k, s in want if k == m]
         left, done = all_, set()
@@ -89,6 +117,9 @@ def main():
                     if rows:
                         (OUT / m / f"{s}.json").write_text(json.dumps(rows, separators=(",", ":")))
                         done.add(s)
+                        # มูลค่าซื้อขายเฉลี่ยต่อวัน 20 วันทำการล่าสุด นับวันที่ไม่มีการซื้อขายเป็นศูนย์
+                        d = data[s + suffix].tail(20)
+                        tv[m, s] = int((d["Close"] * d["Volume"]).fillna(0).sum() / 20)
                 time.sleep(2)
             left = [s for s in left if s not in done]
         print(f"{m}: ได้ {len(done)}/{len(all_)} ตัว")
@@ -99,7 +130,7 @@ def main():
             good += 1
     if not good:
         sys.exit("ได้ข้อมูลไม่ถึงครึ่ง ใช้ข้อมูลเดิมต่อ")
-    items = [{"m": m, "s": s, "n": n, "has": (OUT / m / f"{s}.json").exists()} for (m, s), n in want.items()]
+    items = [{"m": m, "s": s, "n": n, "tv": tv.get((m, s)), "has": (OUT / m / f"{s}.json").exists()} for (m, s), n in want.items()]
     for m in MARKET:
         for f in (OUT / m).glob("*.json"):
             if (m, f.stem) not in want:

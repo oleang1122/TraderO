@@ -16,4 +16,5 @@ python update_stocks.py
 node scan.js
 push
 python fundamentals.py || echo "::warning::ดึงข้อมูลพื้นฐานไม่สำเร็จ"
+node value.js || echo "::warning::คำนวณมูลค่าไม่สำเร็จ"
 push
