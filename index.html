@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>สัญญาณเทรดคริปโต</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#14171a;--mut:#5b636b;--line:#dcdfe2;--soft:#f2f3f4;--up:#08794f;--dn:#c42b2b;--wait:#3b434b;--e1:#d96a00;--e2:#2563c9;--e3:#7b4bb8}
+@media(prefers-color-scheme:dark){:root{--bg:#141619;--ink:#eef0f2;--mut:#a2aab2;--line:#343a40;--soft:#1f2327;--up:#35b883;--dn:#f0706c;--wait:#3b434b;--e1:#ff9a3d;--e2:#75a7ff;--e3:#bf95f2}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.w{max-width:1120px;margin:auto;padding:0 16px}
+h1{font-size:22px;margin:0}h2{font-size:21px;line-height:1.3;margin:0 0 12px}
+p{margin:0}.mut{color:var(--mut);font-size:14px}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
+button,select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 12px}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--e2);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#coins button{display:grid;text-align:left;line-height:1.3;flex:1 1 96px}#coins small{font-size:13px}
+#verdict{background:var(--wait);color:#fff;padding:24px 0}
+#verdict.up{background:#08714a}#verdict.dn{background:#b32626}
+#verdict .big{font-size:clamp(34px,8vw,52px);font-weight:700;line-height:1.5}
+#levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:18px}
+#levels span{display:block;font-size:14px}#levels b{font-size:21px;overflow-wrap:anywhere}
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+ul{list-style:none;margin:0;padding:0}li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+li b{flex:0 0 62px;font-size:14px;line-height:1.75}.ok{color:var(--up)}.no{color:var(--dn)}
+canvas{width:100%;height:380px;display:block}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:8px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+label{font-size:14px;display:block}label input:not([type=checkbox]),label select{width:100%;font-size:16px;margin-top:4px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}.chk input{min-height:0;width:20px;height:20px}
+#err{background:#8f1d1d;color:#fff;padding:12px 0}#err[hidden]{display:none}
+.warn{background:var(--soft);padding:12px 14px;border-radius:8px;margin-top:14px;font-size:15px}.warn:empty{display:none}
+@media(max-width:600px){table{font-size:13px}th,td{padding:9px 4px}#cmp td:first-child{white-space:normal}}
+footer{padding:24px 0 48px}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>สัญญาณเทรดคริปโต</h1><button id="reload">โหลดใหม่</button></div></header>
+<div class="w">
+  <div class="bar" id="coins"></div>
+  <div class="bar">
+    <div class="bar" id="tfs" style="margin:0"></div>
+    <form id="addf" class="bar" style="margin:0"><input id="sym" aria-label="ใส่คู่เหรียญ" placeholder="เช่น ADAUSDT" autocapitalize="characters" autocomplete="off" style="width:150px"><button>ดูเหรียญนี้</button></form>
+  </div>
+</div>
+<div id="err" role="alert" hidden><div class="w"></div></div>
+<div id="verdict"><div class="w"><p id="vsub">กำลังโหลดราคา</p><div class="big" id="vbig" aria-live="polite">รอสักครู่</div><p id="vwhy"></p><div id="levels"></div></div></div>
+<main class="w">
+  <section><h2>เงื่อนไขที่แท่งปิดล่าสุด</h2><div class="two" id="conds"></div></section>
+  <section><h2>กราฟราคา</h2><canvas id="cv" role="img" aria-label="กราฟแท่งเทียนพร้อมเส้น EMA และเมฆ Ichimoku"></canvas><div class="key" id="key"></div></section>
+  <section><h2>ผลทดสอบย้อนหลัง</h2><p class="mut" id="btinfo"></p><div class="scroll"><table id="cmp"></table></div><div class="warn" id="btwarn"></div>
+    <h2 style="margin-top:28px">ไม้ล่าสุดในการทดสอบ</h2><div class="scroll"><table id="trades"></table></div></section>
+  <section><h2>ตั้งค่า</h2><div class="grid" id="toggles"></div><div class="grid" id="nums" style="margin-top:14px"></div><div class="bar" style="margin:18px 0 0"><button id="reset">คืนค่าเริ่มต้น</button></div></section>
+</main>
+<footer class="w mut"><p>สัญญาณคำนวณจากกฎที่ตั้งไว้เท่านั้น ไม่ใช่คำแนะนำให้ซื้อหรือขาย ผลในอดีตไม่รับประกันอนาคต เว็บนี้ไม่ส่งคำสั่งซื้อขาย ข้อมูลราคา: Binance Spot</p></footer>
+
+<script id="core">
+// ---------- ส่วนคำนวณ ----------
+const DEF={trend:true,cloud:true,cross:true,rsi:true,short:true,sound:false,emaF:20,emaS:50,emaT:200,look:5,rsiN:14,ten:9,kij:26,sen:52,atrN:14,slX:2,rr:2,port:1000,risk:1,lev:1,fee:0.1,slip:0.05};
+function ema(a,n){const k=2/(n+1),o=[];let p;a.forEach((v,i)=>{p=i?v*k+p*(1-k):v;o.push(p)});return o}
+function wilder(a,n,from){const o=Array(a.length).fill(NaN);let s=0;for(let i=from;i<a.length;i++){if(i<from+n){s+=a[i];if(i===from+n-1)o[i]=s/n}else o[i]=(o[i-1]*(n-1)+a[i])/n}return o}
+function mid(b,n){return b.map((_,i)=>{if(i<n-1)return NaN;let h=-Infinity,l=Infinity;for(let j=i-n+1;j<=i;j++){h=Math.max(h,b[j].h);l=Math.min(l,b[j].l)}return(h+l)/2})}
+function indicators(b,s){
+  const c=b.map(x=>x.c),g=c.map((v,i)=>i?Math.max(v-c[i-1],0):0),d=c.map((v,i)=>i?Math.max(c[i-1]-v,0):0);
+  const G=wilder(g,s.rsiN,1),D=wilder(d,s.rsiN,1),rsi=G.map((v,i)=>D[i]===0?(v===0?50:100):100-100/(1+v/D[i]));
+  const tr=b.map((x,i)=>i?Math.max(x.h-x.l,Math.abs(x.h-c[i-1]),Math.abs(x.l-c[i-1])):x.h-x.l);
+  const ten=mid(b,s.ten),kij=mid(b,s.kij),sb=mid(b,s.sen),sh=s.kij-1;
+  // เมฆที่แท่ง i มาจากข้อมูลเก่า ไม่ใช้ข้อมูลอนาคต (เลื่อนแบบเดียวกับ TradingView)
+  const spA=b.map((_,i)=>i<sh?NaN:(ten[i-sh]+kij[i-sh])/2),spB=b.map((_,i)=>i<sh?NaN:sb[i-sh]);
+  return{f:ema(c,s.emaF),sl:ema(c,s.emaS),t:ema(c,s.emaT),rsi,atr:wilder(tr,s.atrN,0),ten,kij,spA,spB};
+}
+function warmup(s){return Math.max(s.emaT,s.emaS,s.sen+s.kij,s.rsiN+1,s.atrN)}
+function signals(b,x,s){
+  const n=b.length,w=warmup(s),out=[],last={1:-1e9,'-1':-1e9},used={},run={1:-1,'-1':-1};
+  for(let i=0;i<n;i++){
+    const r={sig:0,1:null,'-1':null};
+    if(i>0){const a=x.f[i]-x.sl[i],p=x.f[i-1]-x.sl[i-1];if(a>0&&p<=0)last[1]=i;if(a<0&&p>=0)last[-1]=i}
+    for(const k of[1,-1]){
+      const top=Math.max(x.spA[i],x.spB[i]),bot=Math.min(x.spA[i],x.spB[i]),c=b[i].c;
+      const q={trend:k*(c-x.t[i])>0,cloud:(k>0?c>top:c<bot)&&k*(x.ten[i]-x.kij[i])>0,
+        cross:i-last[k]<s.look&&k*(x.f[i]-x.sl[i])>0,rsi:k>0?x.rsi[i]>=50&&x.rsi[i]<=70:x.rsi[i]>=30&&x.rsi[i]<=50};
+      const on=['trend','cloud','cross','rsi'].filter(z=>s[z]);
+      q.ok=i>=w&&on.length>0&&on.every(z=>q[z])&&(k>0||s.short);
+      if(q.ok){if(run[k]<0)run[k]=i;const id=s.cross?last[k]:run[k];
+        // หนึ่งการตัดกันของ EMA ให้สัญญาณได้ครั้งเดียว
+        if(!used[k]||used[k].id!==id){used[k]={id,at:i};if(!r.sig)r.sig=k}q.at=used[k].at}else run[k]=-1;
+      r[k]=q;
+    }
+    out.push(r);
+  }
+  return out;
+}
+function size(eq,entry,dist,s){const want=eq*s.risk/100/dist,cap=eq*s.lev/entry;return{q:Math.min(want,cap),capped:want>cap}}
+function backtest(b,s){
+  const x=indicators(b,s),g=signals(b,x,s),cost=(s.fee+s.slip)/100,T=[];
+  let eq=s.port,peak=eq,dd=0,pos=null,open=false;
+  for(let i=warmup(s);i<b.length;i++){
+    if(!pos&&i>0&&g[i-1].sig){const k=g[i-1].sig,e=b[i].o,d=x.atr[i-1]*s.slX;if(d>0&&eq>0)pos={k,e,d,sl:e-k*d,tp:e+k*d*s.rr,q:size(eq,e,d,s).q,at:i}}
+    if(pos){const{k,e,sl,tp,q}=pos,B=b[i];let out=null;
+      if(k>0?B.l<=sl:B.h>=sl)out=k>0?Math.min(sl,B.o):Math.max(sl,B.o); // ชนทั้งคู่ในแท่งเดียว นับว่าแพ้
+      else if(k>0?B.h>=tp:B.l<=tp)out=tp;
+      if(out!==null){const pl=k*(out-e)*q-(e+out)*q*cost;eq+=pl;peak=Math.max(peak,eq);dd=Math.max(dd,(peak-eq)/peak);T.push({k,e,out,pl,r:pl/(pos.d*q),t0:b[pos.at].t,t1:B.t});pos=null}}
+  }
+  open=!!pos;
+  const W=T.filter(t=>t.pl>0),L=T.filter(t=>t.pl<=0),sum=a=>a.reduce((v,t)=>v+t.pl,0);
+  return{T,n:T.length,win:T.length?W.length/T.length:NaN,ret:eq/s.port-1,dd,pf:L.length?sum(W)/-sum(L):NaN,avgR:T.length?T.reduce((v,t)=>v+t.r,0)/T.length:NaN,open};
+}
+</script>
+<script>
+// ---------- ส่วนหน้าจอ ----------
+{
+const $=i=>document.getElementById(i),HOSTS=['https://data-api.binance.vision','https://api.binance.com'];
+const TF={'1h':['1 ชั่วโมง',36e5],'4h':['4 ชั่วโมง',144e5],'1d':['รายวัน',864e5]},COINS=['BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT'];
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let S={...DEF,...load('sig-set',{})},V={sym:'BTCUSDT',tf:'4h',...load('sig-view',{})},bars=[],live=null,job=0,loadedAt=0,beeped=load('sig-beep',''),ac=null,scan={},stale=false;
+const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+const fp=v=>!isFinite(v)?'-':v.toLocaleString('en-US',{maximumFractionDigits:v>=1000?2:v>=1?4:8});
+const pc=(v,sg)=>!isFinite(v)?'-':(sg&&v>0?'+':'')+(v*100).toFixed(1)+'%',nm=(v,d=2)=>isFinite(v)?v.toFixed(d):'-';
+const when=(t,short)=>new Date(t).toLocaleString('th-TH',short?{day:'numeric',month:'short',year:'2-digit'}:{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+
+async function get(sym,tf,limit,end){
+  let e;
+  for(const h of HOSTS){
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+    try{
+      const r=await fetch(`${h}/api/v3/klines?symbol=${encodeURIComponent(sym)}&interval=${tf}&limit=${limit}${end?'&endTime='+end:''}`,{signal:c.signal});
+      if(r.status===400){e=Object.assign(new Error('ไม่พบคู่เหรียญ '+sym+' ใน Binance Spot'),{stop:1});break}
+      if(!r.ok)throw new Error('รหัส '+r.status);
+      return(await r.json()).map(a=>({t:a[0],o:+a[1],h:+a[2],l:+a[3],c:+a[4],end:a[6]}));
+    }catch(x){e=x}finally{clearTimeout(t)}
+  }
+  throw e.stop?e:new Error('เชื่อมต่อ Binance ไม่ได้ เช็กอินเทอร์เน็ต หรือลองเปลี่ยนเครือข่าย แล้วกดโหลดใหม่');
+}
+function split(a){const now=Date.now();return[a.filter(x=>x.end<now),a.find(x=>x.end>=now)||null]}
+function fail(m){$('err').hidden=!m;$('err').firstElementChild.textContent=m||''}
+
+async function full(){
+  const j=++job;bars=[];live=null;stale=false;fail('');
+  $('verdict').className='';$('vsub').textContent=V.sym+' '+TF[V.tf][0];$('vbig').textContent='กำลังโหลดราคา';$('vwhy').textContent='';for(const i of['levels','conds','cmp','trades'])$(i).replaceChildren();$('btinfo').textContent=$('btwarn').textContent='';draw(null);
+  try{
+    let all=[],end;
+    for(let p=0;p<3;p++){const a=await get(V.sym,V.tf,1000,end);if(j!==job)return;all=a.concat(all);if(a.length<1000)break;end=a[0].t-1}
+    [bars,live]=split(all);loadedAt=Date.now();render();
+  }catch(e){if(j===job){$('vbig').textContent='ยังไม่มีข้อมูล';fail(e.message)}}
+}
+async function tick(){
+  if(!bars.length)return;const j=job;
+  try{
+    const a=await get(V.sym,V.tf,100);if(j!==job)return;
+    const[c,l]=split(a);if(c.length&&c[0].t>bars.at(-1).t)return full();
+    const lt=bars.at(-1).t;bars=bars.concat(c.filter(x=>x.t>lt));live=l;loadedAt=Date.now();stale=false;fail('');render();
+  }catch(e){if(j===job){stale=true;fail('ราคาไม่อัปเดตตั้งแต่ '+when(loadedAt)+' '+e.message);render()}}
+}
+async function scanAll(){
+  const tf=V.tf;
+  await Promise.all(COINS.map(async c=>{let r;try{const b=split(await get(c,tf,1000))[0],g=signals(b,indicators(b,S),S).at(-1);r=g[1].ok?1:g[-1].ok?-1:0}catch{r=null}if(tf===V.tf)scan[c]=r}));
+  if(tf===V.tf)nav();
+}
+function nav(){
+  const list=COINS.includes(V.sym)?COINS:[V.sym,...COINS];
+  $('coins').replaceChildren(...list.map(c=>{const b=el('button',c.replace(/USDT$/,'')),r=scan[c];b.setAttribute('aria-pressed',c===V.sym);
+    if(COINS.includes(c))b.append(el('small',r===undefined?'กำลังเช็ก':r===null?'โหลดไม่ได้':r>0?'ซื้อ':r<0?'ขาย':'ยังไม่เข้า'));
+    b.onclick=()=>go({sym:c});return b}));
+  $('tfs').replaceChildren(...Object.keys(TF).map(k=>{const b=el('button',TF[k][0]);b.setAttribute('aria-pressed',k===V.tf);b.onclick=()=>go({tf:k});return b}));
+}
+function go(o){const t=o.tf&&o.tf!==V.tf;V={...V,...o};save('sig-view',V);if(t){scan={};scanAll()}nav();full()}
+
+function names(k){return{
+  trend:`ราคา${k>0?'เหนือ':'ใต้'} EMA ${S.emaT}`,cloud:`ราคา${k>0?'เหนือ':'ใต้'}เมฆ และ Tenkan ${k>0?'เหนือ':'ใต้'} Kijun`,
+  cross:`EMA ${S.emaF} ตัด${k>0?'ขึ้นเหนือ':'ลงใต้'} EMA ${S.emaS} ภายใน ${S.look} แท่ง`,rsi:`RSI อยู่ระหว่าง ${k>0?'50 ถึง 70':'30 ถึง 50'}`}}
+function render(){
+  if(!bars.length)return;
+  if(bars.length<=warmup(S)){$('vbig').textContent='ข้อมูลไม่พอ';$('vwhy').textContent=`มี ${bars.length} แท่ง แต่ต้องมีมากกว่า ${warmup(S)} แท่ง`;$('verdict').className='';for(const i of['levels','conds','cmp','trades'])$(i).replaceChildren();$('btinfo').textContent=$('btwarn').textContent='';draw(null);return}
+  const x=indicators(bars,S),g=signals(bars,x,S),n=bars.length-1,z=g[n],k=z[1].ok?1:z[-1].ok?-1:0,L=bars[n];
+  const keys=['trend','cloud','cross','rsi'].filter(q=>S[q]);
+  $('verdict').className=stale?'':k>0?'up':k<0?'dn':'';
+  $('vsub').textContent=`${V.sym} ${TF[V.tf][0]} ราคาล่าสุด ${fp((live||L).c)} แท่งปิดเมื่อ ${when(L.end)}`;
+  $('vbig').textContent=stale?'ราคาไม่อัปเดต':k>0?'สัญญาณซื้อ':k<0?'สัญญาณขาย':'ยังไม่เข้า';
+  const lv=$('levels');lv.replaceChildren();
+  if(stale)$('vwhy').textContent='รอเชื่อมต่อใหม่ก่อนใช้สัญญาณ';
+  else if(k){
+    const at=z[k].at,e=bars[at].c,d=x.atr[at]*S.slX,q=size(S.port,e,d,S),age=n-at;
+    const now=(live||L).c,since=bars.slice(at+1).concat(live||[]),hit=since.some(b=>k>0?b.l<=e-d||b.h>=e+d*S.rr:b.h>=e+d||b.l<=e-d*S.rr);
+    $('vwhy').textContent=(age?`เงื่อนไขครบตั้งแต่ ${age} แท่งก่อน`:'เงื่อนไขเพิ่งครบที่แท่งล่าสุด')+(hit?' แต่ราคาแตะจุดตัดขาดทุนหรือเป้ากำไรไปแล้ว':` ราคาขยับจากจุดเข้าแล้ว ${pc(now/e-1,1)}`)+(k<0?' ฝั่งขายต้องใช้ตลาด Futures หรือ Margin':'');
+    for(const[a,b]of[['จุดเข้าอ้างอิง',fp(e)],['จุดตัดขาดทุน',fp(e-k*d)],['เป้ากำไร',fp(e+k*d*S.rr)],['ขนาดไม้',fp(q.q)+' '+V.sym.replace(/USDT$/,'')],['มูลค่าไม้ (USDT)',fp(q.q*e)],['ขาดทุนถ้าโดนตัด (USDT)',fp(q.q*d+(2*e-k*d)*q.q*(S.fee+S.slip)/100)]]){const c=el('div');c.append(el('span',a),el('b',b));lv.append(c)}
+    if(q.capped){const c=el('div');c.append(el('span','ขนาดไม้ถูกจำกัดด้วยเลเวอเรจสูงสุด '+S.lev+' เท่า'));lv.append(c)}
+    const id=[V.sym,V.tf,bars[at].t,k].join();if(!age&&id!==beeped){beeped=id;save('sig-beep',id);if(S.sound)beep()}
+  }else if(!keys.length)$('vwhy').textContent='เปิดเงื่อนไขอย่างน้อย 1 ข้อในส่วนตั้งค่า';
+  else{const c=q=>keys.filter(a=>z[q][a]).length,best=S.short&&c(-1)>c(1)?-1:1;$('vwhy').textContent=`ใกล้ฝั่ง${best>0?'ซื้อ':'ขาย'}ที่สุด ผ่าน ${c(best)} จาก ${keys.length} ข้อ`}
+  document.title=(k>0?'ซื้อ ':k<0?'ขาย ':'')+V.sym+' สัญญาณเทรด';
+  $('conds').replaceChildren(...(S.short?[1,-1]:[1]).map(d=>{const w=el('div'),u=el('ul'),N=names(d);w.append(el('h2',d>0?'ฝั่งซื้อ':'ฝั่งขาย'));
+    for(const q of keys){const li=el('li');li.append(el('b',z[d][q]?'ผ่าน':'ไม่ผ่าน',z[d][q]?'ok':'no'),el('span',N[q]+(q==='rsi'?` (ตอนนี้ ${nm(x.rsi[n],1)})`:q==='trend'?` (${fp(x.t[n])})`:'')));u.append(li)}w.append(u);return w}));
+  $('key').replaceChildren(...[['EMA '+S.emaF,'--e1'],['EMA '+S.emaS,'--e2'],['EMA '+S.emaT,'--e3']].map(([t,c])=>{const e=el('span',t);e.style.color=`var(${c})`;return e}),el('span','พื้นที่แรเงา: เมฆ Ichimoku'),el('span','สามเหลี่ยม: จุดที่สัญญาณครบ'));
+  draw({x,g});bt();
+}
+function row(t,a){const r=el('tr');a.forEach(v=>r.append(el(t,v)));return r}
+function bt(){
+  const A=backtest(bars,{...S,cloud:true}),B=backtest(bars,{...S,cloud:false}),w=warmup(S),cur=S.cloud?A:B,hold=bars.at(-1).c/bars[w].c-1;
+  $('btinfo').textContent=`${when(bars[w].t,1)} ถึง ${when(bars.at(-1).t,1)} หักค่าธรรมเนียม ${S.fee}% และราคาคลาดเคลื่อน ${S.slip}% ต่อข้างแล้ว`;
+  $('cmp').replaceChildren(row('th',['','ใส่เมฆ','ไม่ใส่เมฆ']),...[['จำนวนไม้','n',v=>v],['อัตราชนะ','win',pc],['ผลตอบแทนรวม','ret',v=>pc(v,1)],['พอร์ตลดลงมากสุด (นับเมื่อปิดไม้)','dd',pc],['กำไรรวมหารขาดทุนรวม','pf',nm],['ผลเฉลี่ยต่อไม้ (เท่าของความเสี่ยง)','avgR',nm]].map(([t,q,f])=>row('td',[t,f(A[q]),f(B[q])])),row('td',['ซื้อแล้วถือเฉย ๆ ช่วงเดียวกัน',pc(hold,1),pc(hold,1)]));
+  $('btwarn').textContent=[cur.n<30?`มีแค่ ${cur.n} ไม้ น้อยเกินกว่าจะสรุปว่าระบบนี้ใช้ได้หรือไม่`:'',cur.open?'มีไม้ที่ยังไม่ปิด 1 ไม้ ไม่ได้นับรวมในผล':''].filter(Boolean).join(' ');
+  $('trades').replaceChildren(row('th',['วันที่เข้า','ฝั่ง','เข้า','ออก','ผล (USDT)']),...cur.T.slice(-12).reverse().map(t=>{const r=row('td',[when(t.t0,1),t.k>0?'ซื้อ':'ขาย',fp(t.e),fp(t.out),(t.pl>0?'+':'')+t.pl.toFixed(2)]);r.lastChild.className=t.pl>0?'ok':'no';return r}));
+}
+let D=null;
+function draw(d){
+  if(d!==undefined)D=d;const cv=$('cv'),W=cv.clientWidth,H=cv.clientHeight,r=devicePixelRatio||1;cv.width=W*r;cv.height=H*r;const c=cv.getContext('2d');c.scale(r,r);if(!D||!bars.length)return;
+  const css=getComputedStyle(document.documentElement),col=n=>css.getPropertyValue(n).trim(),N=Math.min(bars.length,W<600?80:150),s=bars.length-N,R=74,pw=W-R,bw=pw/N,{x,g}=D;
+  let lo=Infinity,hi=-Infinity;for(let i=s;i<bars.length;i++)for(const v of[bars[i].h,bars[i].l,x.f[i],x.sl[i],x.t[i],x.spA[i],x.spB[i]])if(isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v)}
+  const pad=(hi-lo)*.06||1;lo-=pad;hi+=pad;const Y=v=>8+(hi-v)/(hi-lo)*(H-36),X=i=>(i-s+.5)*bw;
+  c.font='13px "IBM Plex Sans Thai",sans-serif';c.textBaseline='middle';
+  for(let i=0;i<5;i++){const v=lo+(hi-lo)*(i+.5)/5,y=Y(v);c.strokeStyle=col('--line');c.beginPath();c.moveTo(0,y);c.lineTo(pw,y);c.stroke();c.fillStyle=col('--mut');c.fillText(v.toLocaleString('en-US',{maximumSignificantDigits:6}),pw+6,y)}
+  c.globalAlpha=.2;for(let i=s+1;i<bars.length;i++){if(!isFinite(x.spA[i-1]+x.spB[i-1]))continue;c.fillStyle=col(x.spA[i]>=x.spB[i]?'--up':'--dn');c.beginPath();c.moveTo(X(i-1),Y(x.spA[i-1]));c.lineTo(X(i),Y(x.spA[i]));c.lineTo(X(i),Y(x.spB[i]));c.lineTo(X(i-1),Y(x.spB[i-1]));c.fill()}c.globalAlpha=1;
+  for(let i=s;i<bars.length;i++){const b=bars[i];c.fillStyle=c.strokeStyle=col(b.c>=b.o?'--up':'--dn');c.beginPath();c.moveTo(X(i),Y(b.h));c.lineTo(X(i),Y(b.l));c.stroke();c.fillRect(X(i)-bw*.33,Y(Math.max(b.o,b.c)),bw*.66,Math.max(1,Math.abs(Y(b.o)-Y(b.c))))}
+  c.lineWidth=1.8;for(const[a,q]of[[x.f,'--e1'],[x.sl,'--e2'],[x.t,'--e3']]){c.strokeStyle=col(q);c.beginPath();for(let i=s;i<bars.length;i++)c.lineTo(X(i),Y(a[i]));c.stroke()}
+  for(let i=s;i<bars.length;i++){const k=g[i].sig;if(!k)continue;const y=k>0?Y(bars[i].l)+6:Y(bars[i].h)-6;c.fillStyle=col('--ink');c.beginPath();c.moveTo(X(i),y);c.lineTo(X(i)-6,y+k*10);c.lineTo(X(i)+6,y+k*10);c.fill()}
+  c.fillStyle=col('--mut');c.textAlign='left';c.fillText(when(bars[s].t,1),2,H-10);c.textAlign='right';c.fillText(when(bars.at(-1).t,1),pw,H-10);
+}
+function beep(){try{ac=ac||new AudioContext();ac.resume();[0,.25].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();g.gain.value=.15;o.frequency.value=880;o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.15)})}catch{}}
+
+const TG=[['trend','กรองด้วย EMA เทรนด์'],['cloud','กรองด้วยเมฆ Ichimoku'],['cross','รอ EMA ตัดกัน'],['rsi','กรองด้วย RSI'],['short','แสดงฝั่งขาย'],['sound','เสียงเตือนตอนเปิดเว็บ']];
+const NU=[['port','พอร์ต (USDT)',1,1e9],['risk','เสี่ยงต่อไม้ (%)',.01,100],['lev','เลเวอเรจสูงสุด (เท่า)',.1,125],['slX','ตัดขาดทุน (เท่าของ ATR)',.1,20],['rr','เป้ากำไร (เท่าของความเสี่ยง)',.1,20],['fee','ค่าธรรมเนียมต่อข้าง (%)',0,5],['slip','ราคาคลาดเคลื่อนต่อข้าง (%)',0,5],['emaF','EMA เร็ว',2,400,1],['emaS','EMA ช้า',2,400,1],['emaT','EMA เทรนด์',2,400,1],['look','ตัดกันภายใน (แท่ง)',1,100,1],['rsiN','RSI (แท่ง)',2,100,1],['atrN','ATR (แท่ง)',2,100,1],['ten','Tenkan',2,200,1],['kij','Kijun',2,200,1],['sen','Senkou B',2,300,1]];
+function form(){
+  $('toggles').replaceChildren(...TG.map(([k,t])=>{const l=el('label',null,'chk'),i=el('input');i.type='checkbox';i.id='s-'+k;i.checked=S[k];i.onchange=()=>{S[k]=i.checked;if(k==='sound'&&i.checked)beep();changed()};l.append(i,t);return l}));
+  $('nums').replaceChildren(...NU.map(([k,t,a,b,int])=>{const l=el('label',t),i=el('input');i.type='number';i.inputMode='decimal';i.step=int?1:'any';i.min=a;i.max=b;i.id='s-'+k;i.value=S[k];i.onchange=()=>{let v=parseFloat(i.value);if(!isFinite(v))v=DEF[k];v=Math.min(b,Math.max(a,int?Math.round(v):v));i.value=S[k]=v;changed()};l.append(i);return l}));
+}
+function changed(){save('sig-set',S);render();clearTimeout(changed.t);changed.t=setTimeout(scanAll,800)}
+$('reset').onclick=()=>{S={...DEF};form();changed()};
+$('reload').onclick=()=>{full();scanAll()};
+$('addf').onsubmit=e=>{e.preventDefault();let v=$('sym').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!v)return;if(!/(USDT|USDC|FDUSD|BTC|ETH|BNB|THB)$/.test(v)||v.length<5)v+='USDT';$('sym').value='';go({sym:v})};
+const ro=new ResizeObserver(()=>draw());ro.observe($('cv'));
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>draw());
+let m=0;setInterval(()=>{if(document.hidden&&!S.sound)return;bars.length?tick():full();if(++m%5===0)scanAll()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-loadedAt>30000){bars.length?tick():full();scanAll()}});
+form();nav();full();scanAll();
+}
+</script>
+</body>
+</html>
