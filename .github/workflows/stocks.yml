@@ -1,0 +1,34 @@
+name: Update stocks
+on:
+  schedule:
+    - cron: "17 11 * * 1-5"
+    - cron: "37 22 * * 1-5"
+  workflow_dispatch:
+  push:
+    paths: ["stocks.txt", "update_stocks.py", ".github/workflows/stocks.yml"]
+permissions:
+  contents: write
+concurrency: stocks
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance
+      - run: git clone -q --depth 1 -b data "$REPO_URL" out || mkdir -p out
+      - run: python update_stocks.py
+        env:
+          CRON: ${{ github.event.schedule }}
+      - run: |
+          cd out
+          [ -d .git ] || git init -q -b data
+          git config user.name stocks-bot
+          git config user.email stocks-bot@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || git commit -q -m "update prices"
+          git push -q "$REPO_URL" data
