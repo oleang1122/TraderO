@@ -1,0 +1,585 @@
+# เพิ่มหุ้นได้ บรรทัดละตัว: ตลาด ชื่อย่อ ชื่อบริษัท   (th = หุ้นไทย, us = หุ้นสหรัฐ)
+
+# หุ้นไทย: SET50 ครบ และหุ้นอื่นที่คนนิยม
+th ADVANC แอดวานซ์ อินโฟร์ เซอร์วิส
+th AMATA อมตะ คอร์ปอเรชัน
+th AOT ท่าอากาศยานไทย
+th AWC แอสเสท เวิรด์
+th BANPU บ้านปู
+th BBL ธนาคารกรุงเทพ
+th BCP บางจาก
+th BDMS กรุงเทพดุสิตเวชการ
+th BEM ทางด่วนและรถไฟฟ้ากรุงเทพ
+th BGRIM บี.กริม เพาเวอร์
+th BH โรงพยาบาลบำรุงราษฎร์
+th BJC เบอร์ลี่ ยุคเกอร์
+th BTS บีทีเอส กรุ๊ป
+th CBG คาราบาวกรุ๊ป
+th CCET แคล-คอมพ์
+th CENTEL โรงแรมเซ็นทรัลพลาซา
+th CK ช.การช่าง
+th COM7 คอมเซเว่น
+th CPALL ซีพี ออลล์
+th CPF เจริญโภคภัณฑ์อาหาร
+th CPN เซ็นทรัลพัฒนา
+th CRC เซ็นทรัล รีเทล
+th DELTA เดลต้า อีเลคโทรนิคส์
+th EA พลังงานบริสุทธิ์
+th EGCO ผลิตไฟฟ้า
+th GLOBAL สยามโกลบอลเฮ้าส์
+th GPSC โกลบอล เพาเวอร์ ซินเนอร์ยี่
+th GULF กัลฟ์
+th HANA ฮานา ไมโครอิเล็คโทรนิคส
+th HMPRO โฮมโปร
+th IRPC ไออาร์พีซี
+th IVL อินโดรามา เวนเจอร์ส
+th JMT เจ เอ็ม ที
+th KBANK ธนาคารกสิกรไทย
+th KCE เคซีอี อีเลคโทรนิคส์
+th KKP ธนาคารเกียรตินาคินภัทร
+th KTB ธนาคารกรุงไทย
+th KTC บัตรกรุงไทย
+th LH แลนด์ แอนด์ เฮ้าส์
+th MINT ไมเนอร์ อินเตอร์เนชั่นแนล
+th MRDIYT มิสเตอร์ ดี.ไอ.วาย.
+th MTC เมืองไทย แคปปิตอล
+th OR ปตท. น้ำมันและการค้าปลีก
+th OSP โอสถสภา
+th PTT ปตท.
+th PTTEP ปตท.สผ.
+th PTTGC พีทีที โกลบอล เคมิคอล
+th RATCH ราช กรุ๊ป
+th SAWAD ศรีสวัสดิ์
+th SCB เอสซีบี เอกซ์
+th SCC ปูนซิเมนต์ไทย
+th SCGP เอสซีจี แพคเกจจิ้ง
+th SIRI แสนสิริ
+th SPRC สตาร์ ปิโตรเลียม
+th STA ศรีตรังแอโกรอินดัสทรี
+th TCAP ทุนธนชาต
+th TFG ไทยฟู้ดส์ กรุ๊ป
+th THAI การบินไทย
+th TIDLOR ติดล้อ โฮลดิ้งส์
+th TISCO ทิสโก้
+th TLI ไทยประกันชีวิต
+th TOP ไทยออยล์
+th TRUE ทรู คอร์ปอเรชั่น
+th TTB ทีเอ็มบีธนชาต
+th TU ไทยยูเนี่ยน
+th VGI วีจีไอ
+th WHA ดับบลิวเอชเอ
+
+# หุ้นสหรัฐและกองทุนนอก S&P 500
+us ARM Arm Holdings
+us MSTR Strategy
+us SHOP Shopify
+us SOFI SoFi
+us TSM TSMC
+us GLD กองทุนทองคำ SPDR Gold
+us QQQ กองทุน Nasdaq 100
+us SPY กองทุน S&P 500
+
+# S&P 500 (ณ 26 ธ.ค. 2569)
+us A Agilent Technologies
+us AAPL Apple
+us ABBV AbbVie
+us ABNB Airbnb
+us ABT Abbott Laboratories
+us ACGL Arch Capital Group
+us ACN Accenture
+us ADBE Adobe
+us ADI Analog Devices
+us ADM Archer Daniels Midland
+us ADP Automatic Data Processing
+us ADSK Autodesk
+us AEE Ameren
+us AEP American Electric Power
+us AFL Aflac
+us AIG American International Group
+us AIZ Assurant
+us AJG Arthur J. Gallagher & Co.
+us AKAM Akamai Technologies
+us ALB Albemarle Corporation
+us ALGN Align Technology
+us ALL Allstate
+us ALLE Allegion
+us AMAT Applied Materials
+us AMCR Amcor
+us AMD AMD
+us AME Ametek
+us AMGN Amgen
+us AMP Ameriprise Financial
+us AMT American Tower
+us AMZN Amazon
+us ANET Arista Networks
+us AON Aon plc
+us AOS A. O. Smith
+us APA APA Corporation
+us APD Air Products
+us APH Amphenol
+us APO Apollo Global Management
+us APP AppLovin
+us APTV Aptiv
+us ARES Ares Management
+us ATO Atmos Energy
+us AVGO Broadcom
+us AVY Avery Dennison
+us AWK American Water Works
+us AXON Axon Enterprise
+us AXP American Express
+us AZO AutoZone
+us BA Boeing
+us BAC Bank of America
+us BALL Ball Corporation
+us BAX Baxter International
+us BBY Best Buy
+us BDX Becton Dickinson
+us BE Bloom Energy
+us BEN Franklin Resources
+us BF-B Brown–Forman
+us BG Bunge Global
+us BIIB Biogen
+us BKNG Booking Holdings
+us BKR Baker Hughes
+us BLK BlackRock
+us BMY Bristol Myers Squibb
+us BNY BNY Mellon
+us BR Broadridge Financial Solutions
+us BRK-B Berkshire Hathaway
+us BRO Brown & Brown
+us BSX Boston Scientific
+us BX Blackstone Inc.
+us BXP BXP, Inc.
+us C Citigroup
+us CAH Cardinal Health
+us CARR Carrier Global
+us CASY Casey's
+us CAT Caterpillar
+us CB Chubb Limited
+us CBOE Cboe Global Markets
+us CBRE CBRE Group
+us CCI Crown Castle
+us CCL Carnival Corporation
+us CDNS Cadence Design Systems
+us CDW CDW Corporation
+us CEG Constellation Energy
+us CF CF Industries
+us CFG Citizens Financial Group
+us CHD Church & Dwight
+us CHRW C.H. Robinson
+us CHTR Charter Communications
+us CI Cigna
+us CIEN Ciena
+us CINF Cincinnati Financial
+us CL Colgate-Palmolive
+us CLX Clorox
+us CMCSA Comcast
+us CME CME Group
+us CMG Chipotle Mexican Grill
+us CMI Cummins
+us CMS CMS Energy
+us CNC Centene Corporation
+us CNP CenterPoint Energy
+us COF Capital One
+us COHR Coherent Corp.
+us COIN Coinbase
+us COO Cooper Companies (The)
+us COP ConocoPhillips
+us COR Cencora
+us COST Costco
+us CPAY Corpay
+us CPRT Copart
+us CPT Camden Property Trust
+us CRH CRH plc
+us CRL Charles River Laboratories
+us CRM Salesforce
+us CRWD CrowdStrike
+us CSCO Cisco
+us CSGP CoStar Group
+us CSX CSX Corporation
+us CTAS Cintas
+us CTSH Cognizant
+us CVNA Carvana
+us CVS CVS Health
+us CVX Chevron
+us D Dominion Energy
+us DAL Delta Air Lines
+us DASH DoorDash
+us DD DuPont
+us DDOG Datadog
+us DE Deere & Company
+us DECK Deckers Brands
+us DELL Dell Technologies
+us DG Dollar General
+us DGX Quest Diagnostics
+us DHI D. R. Horton
+us DHR Danaher Corporation
+us DIS Disney
+us DLR Digital Realty
+us DLTR Dollar Tree
+us DOC Healthpeak Properties
+us DOV Dover Corporation
+us DOW Dow Inc.
+us DPZ Domino's
+us DRI Darden Restaurants
+us DTE DTE Energy
+us DUK Duke Energy
+us DVA DaVita
+us DVN Devon Energy
+us DXCM Dexcom
+us EBAY eBay Inc.
+us ECHO EchoStar
+us ECL Ecolab
+us ED Consolidated Edison
+us EFX Equifax
+us EG Everest Group
+us EIX Edison International
+us EL Estée Lauder Companies (The)
+us ELV Elevance Health
+us EME Emcor
+us EMR Emerson Electric
+us EOG EOG Resources
+us EQIX Equinix
+us EQT EQT Corporation
+us ERIE Erie Indemnity
+us ES Eversource Energy
+us ESS Essex Property Trust
+us ETN Eaton Corporation
+us ETR Entergy
+us EVRG Evergy
+us EW Edwards Lifesciences
+us EXC Exelon
+us EXE Expand Energy
+us EXPD Expeditors International
+us EXPE Expedia Group
+us EXR Extra Space Storage
+us F Ford Motor Company
+us FANG Diamondback Energy
+us FAST Fastenal
+us FCX Freeport-McMoRan
+us FDS FactSet
+us FDX FedEx
+us FDXF FedEx Freight
+us FE FirstEnergy
+us FERG Ferguson Enterprises
+us FFIV F5, Inc.
+us FICO Fair Isaac
+us FIS Fidelity National Information Services
+us FISV Fiserv
+us FITB Fifth Third Bancorp
+us FIX Comfort Systems USA
+us FLEX Flex Ltd.
+us FOX Fox Corporation (Class B)
+us FOXA Fox Corporation (Class A)
+us FRT Federal Realty Investment Trust
+us FSLR First Solar
+us FTNT Fortinet
+us FTV Fortive
+us GD General Dynamics
+us GDDY GoDaddy
+us GE GE Aerospace
+us GEHC GE HealthCare
+us GEN Gen Digital
+us GEV GE Vernova
+us GILD Gilead Sciences
+us GIS General Mills
+us GL Globe Life
+us GLW Corning Inc.
+us GM General Motors
+us GNRC Generac
+us GOOG Alphabet Inc. (Class C)
+us GOOGL Alphabet (Google)
+us GPC Genuine Parts Company
+us GPN Global Payments
+us GRMN Garmin
+us GS Goldman Sachs
+us GWW W. W. Grainger
+us HAL Halliburton
+us HAS Hasbro
+us HBAN Huntington Bancshares
+us HCA HCA Healthcare
+us HD Home Depot
+us HIG Hartford (The)
+us HII Huntington Ingalls Industries
+us HLT Hilton Worldwide
+us HON Honeywell Technologies
+us HONA Honeywell Aerospace
+us HOOD Robinhood Markets
+us HPE Hewlett Packard Enterprise
+us HPQ HP Inc.
+us HRL Hormel Foods
+us HSIC Henry Schein
+us HST Host Hotels & Resorts
+us HSY Hershey Company (The)
+us HUBB Hubbell Incorporated
+us HUM Humana
+us HWM Howmet Aerospace
+us IBKR Interactive Brokers
+us IBM IBM
+us ICE Intercontinental Exchange
+us IDXX Idexx Laboratories
+us IEX IDEX Corporation
+us IFF International Flavors & Fragrances
+us ILMN Illumina, Inc.
+us INCY Incyte
+us INTC Intel
+us INTU Intuit
+us INVH Invitation Homes
+us IP International Paper
+us IQV IQVIA
+us IR Ingersoll Rand
+us IRM Iron Mountain
+us ISRG Intuitive Surgical
+us IT Gartner
+us ITW Illinois Tool Works
+us IVZ Invesco
+us J Jacobs Solutions
+us JBHT J.B. Hunt
+us JBL Jabil
+us JCI Johnson Controls
+us JKHY Jack Henry & Associates
+us JNJ Johnson & Johnson
+us JPM JPMorgan Chase
+us KDP Keurig Dr Pepper
+us KEY KeyCorp
+us KEYS Keysight Technologies
+us KHC Kraft Heinz
+us KIM Kimco Realty
+us KKR KKR & Co.
+us KLAC KLA Corporation
+us KMB Kimberly-Clark
+us KMI Kinder Morgan
+us KO Coca-Cola
+us KR Kroger
+us L Loews Corporation
+us LDOS Leidos
+us LEN Lennar
+us LH Labcorp
+us LHX L3Harris
+us LII Lennox International
+us LIN Linde plc
+us LITE Lumentum
+us LLY Eli Lilly
+us LMT Lockheed Martin
+us LNG Cheniere Energy
+us LNT Alliant Energy
+us LOW Lowe's
+us LRCX Lam Research
+us LULU Lululemon Athletica
+us LUV Southwest Airlines
+us LVS Las Vegas Sands
+us LYB LyondellBasell
+us LYV Live Nation Entertainment
+us MA Mastercard
+us MAA Mid-America Apartment Communities
+us MAR Marriott International
+us MAS Masco
+us MCD McDonald's
+us MCHP Microchip Technology
+us MCK McKesson
+us MCO Moody's Corporation
+us MDLZ Mondelez International
+us MDT Medtronic
+us MET MetLife
+us META Meta
+us MGM MGM Resorts
+us MKC McCormick & Company
+us MLM Martin Marietta Materials
+us MMM 3M
+us MNST Monster Beverage
+us MO Altria
+us MPC Marathon Petroleum
+us MPWR Monolithic Power Systems
+us MRK Merck
+us MRNA Moderna
+us MRSH Marsh McLennan
+us MRVL Marvell Technology
+us MS Morgan Stanley
+us MSCI MSCI
+us MSFT Microsoft
+us MSI Motorola Solutions
+us MTB M&T Bank
+us MTD Mettler Toledo
+us MU Micron
+us NCLH Norwegian Cruise Line Holdings
+us NDAQ Nasdaq, Inc.
+us NDSN Nordson Corporation
+us NEE NextEra Energy
+us NEM Newmont
+us NFLX Netflix
+us NI NiSource
+us NKE Nike
+us NOC Northrop Grumman
+us NOW ServiceNow
+us NRG NRG Energy
+us NSC Norfolk Southern
+us NTAP NetApp
+us NTRS Northern Trust
+us NUE Nucor
+us NVDA Nvidia
+us NVR NVR, Inc.
+us NWS News Corp (Class B)
+us NWSA News Corp (Class A)
+us NXPI NXP Semiconductors
+us O Realty Income
+us ODFL Old Dominion
+us OKE Oneok
+us OKTA Okta, Inc.
+us OMC Omnicom Group
+us ON ON Semiconductor
+us ORCL Oracle
+us ORLY O'Reilly Automotive
+us OTIS Otis Worldwide
+us OXY Occidental Petroleum
+us P Everpure
+us PANW Palo Alto Networks
+us PAYX Paychex
+us PCAR Paccar
+us PCG PG&E Corporation
+us PEG Public Service Enterprise Group
+us PEP PepsiCo
+us PFE Pfizer
+us PFG Principal Financial Group
+us PG Procter & Gamble
+us PGR Progressive Corporation
+us PH Parker Hannifin
+us PHM PulteGroup
+us PKG Packaging Corporation of America
+us PLD Prologis
+us PLTR Palantir
+us PM Philip Morris International
+us PNC PNC Financial Services
+us PNR Pentair
+us PNW Pinnacle West Capital
+us PODD Insulet Corporation
+us PPG PPG Industries
+us PPL PPL Corporation
+us PRU Prudential Financial
+us PSA Public Storage
+us PSX Phillips 66
+us PTC PTC Inc.
+us PWR Quanta Services
+us PYPL PayPal
+us Q Qnity Electronics
+us QCOM Qualcomm
+us RCL Royal Caribbean Group
+us RDDT Reddit
+us REG Regency Centers
+us REGN Regeneron Pharmaceuticals
+us RF Regions Financial Corporation
+us RJF Raymond James Financial
+us RKT Rocket Companies
+us RL Ralph Lauren Corporation
+us RMD ResMed
+us ROIV Roivant Sciences
+us ROK Rockwell Automation
+us ROL Rollins, Inc.
+us ROP Roper Technologies
+us ROST Ross Stores
+us RSG Republic Services
+us RTX RTX Corporation
+us RVTY Revvity
+us SBAC SBA Communications
+us SBUX Starbucks
+us SCHW Charles Schwab Corporation
+us SHW Sherwin-Williams
+us SJM J.M. Smucker Company (The)
+us SKYD Skydance
+us SLB Schlumberger
+us SMCI Supermicro
+us SN SharkNinja
+us SNA Snap-on
+us SNDK Sandisk
+us SNPS Synopsys
+us SO Southern Company
+us SOLV Solventum
+us SPG Simon Property Group
+us SPGI S&P Global
+us SRE Sempra
+us STE Steris
+us STLD Steel Dynamics
+us STT State Street Corporation
+us STX Seagate Technology
+us STZ Constellation Brands
+us SW Smurfit Westrock
+us SWK Stanley Black & Decker
+us SWKS Skyworks Solutions
+us SYF Synchrony Financial
+us SYK Stryker Corporation
+us SYY Sysco
+us T AT&T
+us TDG TransDigm Group
+us TDY Teledyne Technologies
+us TEL TE Connectivity
+us TER Teradyne
+us TFC Truist Financial
+us TGT Target Corporation
+us TJX TJX Companies
+us TKO TKO Group Holdings
+us TMO Thermo Fisher Scientific
+us TMUS T-Mobile US
+us TPL Texas Pacific Land Corporation
+us TPR Tapestry, Inc.
+us TRGP Targa Resources
+us TRMB Trimble Inc.
+us TROW T. Rowe Price
+us TRV Travelers Companies (The)
+us TSCO Tractor Supply
+us TSLA Tesla
+us TSN Tyson Foods
+us TT Trane Technologies
+us TTWO Take-Two Interactive
+us TWLO Twilio
+us TXN Texas Instruments
+us TXT Textron
+us TYL Tyler Technologies
+us UAL United Airlines Holdings
+us UBER Uber
+us UDR UDR, Inc.
+us UHS Universal Health Services
+us ULTA Ulta Beauty
+us UNH UnitedHealth
+us UNP Union Pacific Corporation
+us UPS United Parcel Service
+us URI United Rentals
+us USB U.S. Bancorp
+us V Visa
+us VEEV Veeva Systems
+us VICI Vici Properties
+us VLO Valero Energy
+us VLTO Veralto
+us VMC Vulcan Materials Company
+us VMRK Vivmark Residential
+us VRSK Verisk Analytics
+us VRSN Verisign
+us VRT Vertiv
+us VRTX Vertex Pharmaceuticals
+us VST Vistra Corp.
+us VTR Ventas
+us VTRS Viatris
+us VYLR Vylor
+us VZ Verizon
+us WAB Wabtec
+us WAT Waters Corporation
+us WDAY Workday, Inc.
+us WDC Western Digital
+us WEC WEC Energy Group
+us WELL Welltower
+us WFC Wells Fargo
+us WM Waste Management
+us WMB Williams Companies
+us WMT Walmart
+us WRB W. R. Berkley Corporation
+us WSM Williams-Sonoma, Inc.
+us WST West Pharmaceutical Services
+us WTW Willis Towers Watson
+us WY Weyerhaeuser
+us WYNN Wynn Resorts
+us XEL Xcel Energy
+us XOM ExxonMobil
+us XYL Xylem Inc.
+us XYZ Block, Inc.
+us YUM Yum! Brands
+us ZBH Zimmer Biomet
+us ZBRA Zebra Technologies
+us ZTS Zoetis
