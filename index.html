@@ -53,6 +53,11 @@ article{border:1px solid var(--line);border-radius:10px;padding:10px 14px 6px}.t
 .price{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}.price b{font-size:21px}.price span{font-size:14px}
 .tf{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;padding:6px 0;font-size:15px}.pill{color:#fff;border-radius:6px;padding:2px 10px;font-weight:600;font-size:14px}.pill.up{background:#08714a}.pill.dn{background:#b32626}
 @media(max-width:600px){#filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tw{overflow-x:auto;margin-top:12px}.tw th:first-child,.tw td:first-child{position:sticky;left:0;background:var(--bg);min-width:120px;max-width:170px;white-space:normal}
+.tw td{vertical-align:middle}.link{border:0;padding:0;background:none;text-align:left;line-height:1.35;display:grid;width:100%;align-content:center}.link span{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{white-space:nowrap;flex:none}.pill.wait{background:#5b636b}.pill.warn2{background:#a34f00}#sell{background:#b32626;color:#fff;padding:12px 0}#sell button{color:#fff;background:none;border:0;padding:0;text-align:left;font-weight:600;width:100%}
+#hold .cards{margin-top:14px}.kv{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:6px 0;font-size:15px}.act2{padding:8px 0;font-size:15px}
+#hform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end;margin-top:14px}#nav3 button{padding-inline:4px}
 </style>
 </head>
 <body>
@@ -60,15 +65,24 @@ article{border:1px solid var(--line);border-radius:10px;padding:10px 14px 6px}.t
 <div class="w">
   <form id="find" role="search"><input id="sym" aria-label="ค้นหาเหรียญหรือหุ้น" aria-expanded="false" aria-controls="panel" placeholder="ค้นหาเหรียญหรือหุ้น เช่น BTC, PTT, AAPL" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search">
     <div id="panel" hidden><div class="bar" id="ptabs"></div><div id="plist"></div><p class="mut" id="pnote" aria-live="polite"></p></div></form>
-  <nav aria-label="หน้า"><button id="nfav" type="button">รายการดาว</button><button id="ndet" type="button">รายละเอียด</button></nav>
+  <nav aria-label="หน้า" id="nav3"><button id="nfav" type="button">แดชบอร์ด</button><button id="nlong" type="button">ถือยาว</button><button id="ndet" type="button">รายละเอียด</button></nav>
 </div>
-<main class="w" id="dash" hidden><div id="filters"></div><p class="mut" id="dtime" style="margin-top:10px">กำลังเช็กสัญญาณ</p><div id="groups"></div><p id="dempty" style="padding:20px 0"></p></main>
+<div id="sell" hidden><div class="w"><button type="button" id="sellb"></button></div></div>
+<main class="w" id="dash" hidden><section style="padding-top:12px"><h2>เข้าเงื่อนไขซื้อวันนี้ จากทุกตัวในลิสต์</h2><div class="bar" id="btabs"></div><p class="mut" id="bnote"></p><div class="tw"><table id="buys"></table></div><p id="bempty"></p>
+<p class="warn">กราฟรายวัน ใช้ค่ามาตรฐานของระบบ จากการทดสอบหุ้นย้อนหลัง กฎชุดนี้ชนะใกล้เคียงกับการสุ่มวันเข้า ใช้ตารางนี้เป็นรายชื่อไปศึกษาต่อ ไม่ใช่คำแนะนำให้ซื้อ</p></section>
+<section><h2>รายการดาว</h2><div id="filters"></div><p class="mut" id="dtime" style="margin-top:10px">กำลังเช็กสัญญาณ</p><div id="groups"></div><p id="dempty" style="padding:20px 0"></p></section></main>
+<main class="w" id="long" hidden>
+<section id="hold" style="padding-top:12px"><h2>ตัวที่ถืออยู่</h2><p class="mut">เกณฑ์ขาย: ราคาปิดสิ้นเดือนต่ำกว่าค่าเฉลี่ย 10 เดือน เช็กเดือนละครั้ง รายการนี้เก็บในเครื่องนี้เท่านั้น</p><div id="undo"></div><div class="cards" id="hcards"></div>
+<form id="hform"><label>ชื่อเหรียญหรือหุ้น<input id="hs" list="hl" autocomplete="off" autocapitalize="characters" placeholder="เช่น PTT"></label><datalist id="hl"></datalist><label>ราคาที่ซื้อ<input id="hp" type="number" step="any" min="0" inputmode="decimal"></label><label>จำนวน (ไม่ใส่ก็ได้)<input id="hq" type="number" step="any" min="0" inputmode="decimal"></label><label>วันที่ซื้อ<input id="hd" type="date"></label><button>เพิ่มรายการ</button></form><p class="no" id="herr" role="alert"></p></section>
+<section><h2>เทรนด์ระยะยาว</h2><div class="bar" id="ltabs"></div><p class="mut" id="lnote"></p><div class="tw"><table id="ltab"></table></div><p id="lempty"></p><button type="button" id="lmore" hidden>แสดงเพิ่ม</button>
+<p class="warn">โอกาสกำไรนับจากการซื้อทุกสิ้นเดือนในอดีตแล้วถือครบเวลา หักต้นทุนแล้วแต่ไม่รวมปันผล ข้อมูลหุ้นมีไม่เกิน 10 ปีและส่วนใหญ่ซ้อนช่วงเวลากัน จึงไม่ใช่ความน่าจะเป็นของอนาคต ตัวกรองนี้ช่วยลดการขาดทุนหนักในการทดสอบ แต่กำไรรวมก็ลดลงด้วย</p></section></main>
 <div id="detail">
 <div class="w"><div id="ttl"></div><div class="bar" id="tfs"></div></div>
 <div id="err" role="alert" hidden><div class="w"></div></div>
 <div id="verdict"><div class="w"><p id="vsub">กำลังโหลดราคา</p><div class="big" id="vbig" aria-live="polite">รอสักครู่</div><p id="vwhy"></p><div id="levels"></div></div></div>
 <main class="w" id="body">
   <section><h2>เงื่อนไขที่แท่งปิดล่าสุด</h2><div class="two" id="conds"></div></section>
+  <section><h2>ถือยาว</h2><div id="dlong"></div></section>
   <section><h2>กราฟราคา</h2><canvas id="cv" role="img" aria-label="กราฟแท่งเทียนพร้อมเส้น EMA และเมฆ Ichimoku"></canvas><div class="key" id="key"></div></section>
   <section><h2>ผลทดสอบย้อนหลัง</h2><p class="mut" id="btinfo"></p><div class="scroll"><table id="cmp"></table></div><div class="warn" id="btwarn"></div>
     <h2 style="margin-top:28px">ไม้ล่าสุดในการทดสอบ</h2><div class="scroll"><table id="trades"></table></div></section>
@@ -79,6 +93,20 @@ article{border:1px solid var(--line);border-radius:10px;padding:10px 14px 6px}.t
 
 <script id="core">
 // ---------- ส่วนคำนวณ ----------
+const tick=(m,p)=>{const t=m==='us'?.01:m==='th'?(p<2?.01:p<5?.02:p<10?.05:p<25?.1:p<100?.25:p<200?.5:p<400?1:2):0;return t?+(Math.round(p/t)*t).toFixed(2):p};
+// ถือยาว: ดูราคาปิดสิ้นเดือนเทียบค่าเฉลี่ย 10 เดือน
+function longterm(b,now,cost){
+  const ym=t=>{const d=new Date(t);return d.getUTCFullYear()*12+d.getUTCMonth()},M=[];
+  for(const x of b){const k=ym(x.t);if(M.length&&M.at(-1).k===k){M.at(-1).c=x.c;M.at(-1).t=x.t}else M.push({k,c:x.c,t:x.t})}
+  const D=M.filter(x=>x.k<ym(now)),n=D.length,r={};
+  let pk=0,dd=0;for(const x of b){pk=Math.max(pk,x.c);dd=Math.max(dd,1-x.c/pk)}r.dd=+dd.toFixed(3);r.y=+((b.at(-1).t-b[0].t)/3.15576e10).toFixed(1);
+  // โอกาสกำไรเมื่อซื้อสิ้นเดือนใดก็ได้แล้วถือครบ 1, 3, 5 ปี (ต้องมีอย่างน้อย 24 จุดเริ่ม)
+  r.w=[12,36,60].map(h=>{let c=0,w=0;for(let i=0;i+h<n;i++){c++;if(D[i+h].c/D[i].c-1-cost>0)w++}return c>=24?+(w/c).toFixed(2):null});
+  if(n<10)return r;
+  const on=i=>D[i].c>=D.slice(i-9,i+1).reduce((v,x)=>v+x.c,0)/10;
+  let i=n-1;r.on=on(i)?1:0;while(i>9&&on(i-1)===!!r.on)i--;
+  r.since=D[i].t;r.me=D[n-1].t;r.x=+(D.slice(-9).reduce((v,x)=>v+x.c,0)/9).toPrecision(6);return r;
+}
 const DEF={trend:true,cloud:true,cross:true,rsi:true,short:true,sound:false,emaF:20,emaS:50,emaT:200,look:5,rsiN:14,ten:9,kij:26,sen:52,atrN:14,slX:2,rr:2,port:1000,risk:1,lev:1,fee:0.1,slip:0.05};
 function ema(a,n){const k=2/(n+1),o=[];let p;a.forEach((v,i)=>{p=i?v*k+p*(1-k):v;o.push(p)});return o}
 function wilder(a,n,from){const o=Array(a.length).fill(NaN);let s=0;for(let i=from;i<a.length;i++){if(i<from+n){s+=a[i];if(i===from+n-1)o[i]=s/n}else o[i]=(o[i-1]*(n-1)+a[i])/n}return o}
@@ -149,7 +177,6 @@ const pc=(v,sg)=>!isFinite(v)?'-':(sg&&v>0?'+':'')+(v*100).toFixed(1)+'%',nm=(v,
 const when=(t,short)=>new Date(t).toLocaleString('th-TH',short?{day:'numeric',month:'short',year:'2-digit'}:{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const key=(m,s)=>m+':'+s,un=k=>{const i=k.indexOf(':');return[k.slice(0,i),k.slice(i+1)]},tfOf=()=>V.m==='c'?V.tf:'1d',short=(m,s)=>m==='c'?s.replace(/USDT$/,''):s;
 const eff=m=>({...S,port:S['port_'+m],fee:S['fee_'+m],short:S['short_'+m],lot:MK[m].lot,lev:m==='c'?S.lev:1});
-const tick=(m,p)=>{const t=m==='us'?.01:m==='th'?(p<2?.01:p<5?.02:p<10?.05:p<25?.1:p<100?.25:p<200?.5:p<400?1:2):0;return t?+(Math.round(p/t)*t).toFixed(2):p};
 
 // ---------- ดึงข้อมูล ----------
 async function jget(url,ms=15000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Object.assign(new Error('รหัส '+r.status),{code:r.status});return await r.json()}finally{clearTimeout(t)}}
@@ -187,7 +214,7 @@ function star(k){const on=favs.includes(k),b=btn(on?'★':'☆',e=>{e.stopPropag
 function toggleFav(k){
   const add=!favs.includes(k);favs=add?[...favs,k]:favs.filter(x=>x!==k);if(!add)delete F[k];save('sig-fav',favs);
   if($('panel').hidden===false){const y=$('plist').scrollTop;list();$('plist').scrollTop=y}
-  heads();dash();if(add)scanFav([k]);
+  heads();dash();buys();longs();if(add)scanFav([k]);
 }
 function openPanel(){
   if($('panel').hidden){$('panel').hidden=false;$('sym').setAttribute('aria-expanded','true')}list();
@@ -256,13 +283,76 @@ function card(k){
   return c;
 }
 
+// ---------- ผลสแกนทุกตัว และถือยาว ----------
+const SC={},SCE={};let bmk='all',lmk='fav',lmax=50,holds=load('sig-hold',[]),scAt=0;
+const nameOf=(m,s)=>m==='c'?'':meta?.list.find(x=>x.m===m&&x.s===s)?.n||'',cell=(...a)=>{const t=el('td');t.append(...a);return t},pill=(t,c)=>el('span',t,'pill '+c);
+const scOf=k=>{const[m,s]=un(k);return SC[m]?.map.get(s)},scOld=m=>SC[m]&&Date.now()-SC[m].at>(m==='c'?2.5:4)*864e5;
+async function loadScan(){
+  scAt=Date.now();loadMeta().then(()=>{buys();longs()},()=>{});
+  await Promise.all(Object.keys(MK).map(async m=>{try{const x=await stockFile(`scan-${m}.json?t=${Math.floor(Date.now()/3e5)}`);SC[m]={...x,map:new Map(x.rows.map(r=>[r.s,r]))};SCE[m]=''}catch(e){SCE[m]=BASES.length?(/ยังไม่มี/.test(e.message)?'ยังไม่มีผลสแกน รอ GitHub ทำงานเสร็จก่อน':'โหลดผลสแกนไม่ได้'):'ใช้ได้เมื่อเปิดผ่านลิงก์ GitHub Pages'}buys()}));
+  $('hl').replaceChildren(...Object.keys(MK).flatMap(m=>(SC[m]?.rows||[]).map(r=>{const o=el('option');o.value=r.s;o.label=MK[m].name+' '+nameOf(m,r.s);return o})));longs();dlong();
+}
+function who(m,s){const b=btn(null,()=>go(m,s,'1d'),'link');b.append(el('b',short(m,s)),el('span',nameOf(m,s)||MK[m].name,'mut'));return b}
+const tabs=(id,o,cur,f)=>$(id).replaceChildren(...o.map(([k,t])=>{const b=btn(t,()=>f(k));b.setAttribute('aria-pressed',k===cur);return b}));
+function buys(){
+  const of=m=>scOld(m)?[]:(SC[m]?.rows||[]).filter(r=>r.sig).map(r=>({m,...r})),ms=bmk==='all'?Object.keys(MK):[bmk];
+  tabs('btabs',[['all','ทั้งหมด'],...Object.keys(MK).map(m=>[m,MK[m].name])].map(([k,t])=>[k,`${t} (${(k==='all'?Object.keys(MK):[k]).reduce((v,m)=>v+of(m).length,0)})`]),bmk,k=>{bmk=k;buys()});
+  $('bnote').textContent=ms.map(m=>MK[m].name+' '+(SC[m]?(scOld(m)?'ข้อมูลเก่า จึงไม่แสดง ล่าสุด ':'ราคาปิด ')+when(Date.parse(SC[m].last+'T12:00:00Z'),1)+` สแกน ${SC[m].rows.length} ตัว`:SCE[m]||'กำลังโหลด')).join(' | ');
+  const a=ms.flatMap(of).sort((x,y)=>x.sig[0]-y.sig[0]);$('buys').hidden=!a.length;
+  $('bempty').textContent=!a.length&&ms.some(m=>SC[m]&&!scOld(m))?'วันนี้ไม่มีตัวที่เข้าเงื่อนไขซื้อ':'';
+  $('buys').replaceChildren(row('th',['ชื่อ','','สัญญาณ','ราคาปิด','ตัดขาดทุน','เป้ากำไร','อดีตของกฎนี้','เทรนด์ยาว']),...a.map(r=>{const t=el('tr'),L=r.lt||{};
+    t.append(cell(who(r.m,r.s)),cell(star(key(r.m,r.s))),cell(pill(r.sig[0]?r.sig[0]+' แท่งก่อน':'ใหม่',r.sig[0]?'wait':'up')),cell(fp(r.p)),cell(fp(r.sig[2])),cell(fp(r.sig[3])),r.bt?cell(el('span',`ชนะ ${Math.round(r.bt[1]*100)}% จาก ${r.bt[0]} ไม้`),el('br'),el('span',r.bt[2]>0?'รวมกำไร':'รวมขาดทุน',r.bt[2]>0?'ok':'no')):cell('ไม่มีข้อมูล'),cell(el('span',L.on===1?'เหนือค่าเฉลี่ย':L.on===0?'ใต้ค่าเฉลี่ย':'ข้อมูลไม่พอ',L.on===1?'ok':L.on===0?'no':'mut')));return t}));
+}
+// สถานะของตัวที่ถือ: ดูเฉพาะสิ้นเดือนที่มาหลังวันซื้อ
+function hstat(h){
+  const r=scOf(h.k),m=un(h.k)[0],L=r?.lt;if(!r)return{c:'wait',t:SCE[m]||(SC[m]?'ไม่มีข้อมูลตัวนี้':'กำลังโหลด')};if(scOld(m))return{c:'wait',t:'ข้อมูลเก่า เช็กไม่ได้'};if(L.on===undefined)return{c:'wait',t:'ข้อมูลไม่พอ ต้องมี 10 เดือน'};
+  const after=new Date(L.me).toISOString().slice(0,10)>=h.d;
+  if(after&&!L.on)return{c:'dn',sell:1,t:'ถึงเกณฑ์ขาย',x:'ราคาปิดสิ้นเดือน '+when(L.me,1)+' ต่ำกว่าค่าเฉลี่ย 10 เดือน'};
+  if(r.p<L.x)return{c:'warn2',t:'ใกล้เกณฑ์ขาย',x:'ถ้าปิดสิ้นเดือนนี้ต่ำกว่า '+fp(L.x)+' จะถึงเกณฑ์ขาย'};
+  return{c:'up',t:'ถือต่อ',x:after?'ผ่านเกณฑ์เมื่อสิ้นเดือน '+when(L.me,1):'ยังไม่ถึงสิ้นเดือนแรกหลังซื้อ'};
+}
+const kv=(a,b,c)=>{const d=el('div',null,'kv');d.append(el('span',a,'mut'),el('b',b,c));return d};
+const odds=w=>(w||[]).map(v=>v===null?'-':Math.round(v*100)+'%');
+function longs(){
+  const st=holds.map(h=>[h,hstat(h)]).sort((a,b)=>(b[1].sell||0)-(a[1].sell||0)),sell=st.filter(x=>x[1].sell);
+  $('sell').hidden=!sell.length;$('sellb').textContent='ถึงเกณฑ์ขาย: '+[...new Set(sell.map(x=>short(...un(x[0].k))))].join(', ')+' แตะเพื่อดู';
+  for(const[h]of sell)alertNew(['sell',h.id,scOf(h.k).lt.me].join());
+  $('nlong').textContent='ถือยาว'+(holds.length?` (${holds.length})`:'');
+  $('hcards').replaceChildren(...st.map(([h,z])=>{const[m,s]=un(h.k),r=scOf(h.k),c=el('article'),t=el('div',null,'top');t.append(who(m,s),pill(z.t,z.c));t.style.alignItems='center';c.append(t);if(z.x)c.append(el('p',z.x,'act2'));
+    c.append(kv('ซื้อ '+when(Date.parse(h.d+'T12:00:00Z'),1),fp(h.p)+' '+MK[m].cur));
+    if(r){const g=r.p/h.p-1;c.append(kv('ราคาปิดล่าสุด',fp(r.p)),kv('กำไรหรือขาดทุน',pc(g,1)+(h.q?` (${g>0?'+':''}${money((r.p-h.p)*h.q)})`:''),g>=0?'ok':'no'));if(r.lt?.x&&!z.sell)c.append(kv('จุดขายสิ้นเดือนนี้ ถ้าปิดต่ำกว่า',fp(r.lt.x)))}
+    c.append(btn('ลบ หรือขายแล้ว',()=>{const i=holds.indexOf(h);holds=holds.filter(x=>x!==h);save('sig-hold',holds);longs();$('undo').replaceChildren(el('span','ลบ '+s+' แล้ว '),btn('เลิกทำ',()=>{holds.splice(i,0,h);save('sig-hold',holds);$('undo').replaceChildren();longs()}))},'tf'));return c}));
+  if(!holds.length)$('hcards').append(el('p','ยังไม่มีรายการ เพิ่มตัวที่ซื้อไว้ด้านล่าง แล้วเว็บจะบอกเมื่อถึงเกณฑ์ขาย'));
+  tabs('ltabs',[['fav','รายการดาว'],...Object.keys(MK).map(m=>[m,MK[m].name])],lmk,k=>{lmk=k;lmax=50;longs()});
+  let a=lmk==='fav'?favs.map(k=>({m:un(k)[0],s:un(k)[1],...scOf(k)})):(SC[lmk]?.rows||[]).map(r=>({m:lmk,...r}));if(lmk!=='fav')a.sort((x,y)=>(y.lt?.on??-1)-(x.lt?.on??-1)||(y.lt?.since||0)-(x.lt?.since||0));
+  $('lnote').textContent=lmk==='fav'?'':SC[lmk]?`${scOld(lmk)?'ข้อมูลเก่า ':''}เหนือค่าเฉลี่ย ${a.filter(r=>r.lt?.on===1).length} จาก ${a.length} ตัว เรียงจากที่เพิ่งขึ้นเหนือค่าเฉลี่ยก่อน`:SCE[lmk]||'กำลังโหลด';
+  $('lempty').textContent=lmk==='fav'&&!a.length?'ยังไม่มีรายการดาว':'';$('lmore').hidden=a.length<=lmax;$('ltab').hidden=!a.length;
+  $('ltab').replaceChildren(row('th',['ชื่อ','สถานะ','ตั้งแต่สิ้นเดือน','ราคาปิด','จุดขายสิ้นเดือนนี้','กำไรเมื่อถือ 1 ปี','3 ปี','5 ปี','เคยลงหนักสุด']),...a.slice(0,lmax).map(r=>{const t=el('tr'),L=r.lt||{},o=odds(L.w);t.append(cell(who(r.m,r.s)),cell(L.on===undefined?el('span',r.lt?'ข้อมูลไม่พอ':'ไม่มีข้อมูล','mut'):pill(L.on?'เหนือค่าเฉลี่ย':'ใต้ค่าเฉลี่ย',L.on?'up':'dn')),cell(L.since?when(L.since,1):'-'),cell(r.p?fp(r.p):'-'),cell(L.on?fp(L.x):'-'),...[0,1,2].map(i=>cell(o[i]||'-')),cell(L.dd?Math.round(L.dd*100)+'%':'-'));return t}));
+}
+$('lmore').onclick=()=>{lmax+=100;longs()};$('sellb').onclick=()=>setView('long',1);
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+$('hform').onsubmit=e=>{e.preventDefault();const v=$('hs').value.trim().toUpperCase(),p=parseFloat($('hp').value),d=$('hd').value||today();
+  const c=[hold0,...['th','us','c'].flatMap(m=>[key(m,v),...(m==='c'?[key(m,v+'USDT')]:[])])].filter(k=>k&&(un(k)[1]===v||un(k)[1]===v+'USDT')),k=c.find(scOf);
+  $('herr').textContent=!v?'ใส่ชื่อก่อน':!k?'ไม่พบชื่อนี้ในผลสแกน เลือกจากรายชื่อที่ขึ้นมา':!(p>0)?'ใส่ราคาที่ซื้อ':d>today()?'วันที่ซื้อต้องไม่เกินวันนี้':'';if($('herr').textContent)return;
+  holds=[...holds,{id:Date.now(),k,p,q:parseFloat($('hq').value)||0,d}];save('sig-hold',holds);e.target.reset();hold0='';longs()};
+let hold0='';
+function dlong(){
+  const k=key(V.m,V.sym),r=scOf(k),L=r?.lt,b=$('dlong');b.replaceChildren();
+  if(!r)return b.append(el('p',V.m==='c'&&!V.sym.endsWith('USDT')?'โหมดถือยาวของคริปโตรองรับเฉพาะคู่ USDT':SCE[V.m]||(SC[V.m]?'ไม่มีผลสแกนของตัวนี้':'กำลังโหลด'),'mut'));
+  const o=odds(L.w);
+  if(L.on===undefined)b.append(el('p','ข้อมูลไม่ถึง 10 เดือน จึงยังบอกเทรนด์ยาวไม่ได้'));
+  else b.append(kv('สถานะสิ้นเดือน '+when(L.me,1),L.on?'เหนือค่าเฉลี่ย 10 เดือน':'ใต้ค่าเฉลี่ย 10 เดือน เข้าเกณฑ์ขาย',L.on?'ok':'no'),kv('เป็นแบบนี้ตั้งแต่สิ้นเดือน',when(L.since,1)),kv(L.on?'จุดขายสิ้นเดือนนี้ ถ้าปิดต่ำกว่า':'กลับขึ้นเหนือเกณฑ์ ถ้าปิดสิ้นเดือนนี้ไม่ต่ำกว่า',fp(L.x)));
+  b.append(kv('ในอดีตกำไรเมื่อถือ 1 ปี / 3 ปี / 5 ปี',o.join(' / ')),kv(`เคยลงหนักสุดใน ${L.y} ปี`,Math.round(L.dd*100)+'%'));
+  const a=btn('บันทึกว่าถืออยู่',()=>{hold0=k;$('hs').value=V.sym;$('hp').value=r.p;$('hd').value=today();setView('long',1);$('hform').scrollIntoView({block:'center'});$('hp').focus()});a.style.marginTop='12px';b.append(a);
+}
+
 // ---------- หน้ารายละเอียด ----------
-function setView(v,push){view=v;$('dash').hidden=v!=='fav';$('detail').hidden=v==='fav';$('nfav').setAttribute('aria-pressed',v==='fav');$('ndet').setAttribute('aria-pressed',v!=='fav');if(push){location.hash=v==='fav'?'favorites':'detail';scrollTo(0,0)}if(v!=='fav')draw()}
+function setView(v,push){view=v;$('dash').hidden=v!=='fav';$('long').hidden=v!=='long';$('detail').hidden=v!=='detail';for(const[i,x]of[['nfav','fav'],['nlong','long'],['ndet','detail']])$(i).setAttribute('aria-pressed',v===x);if(push){location.hash=v==='fav'?'favorites':v;scrollTo(0,0)}if(v==='detail')draw()}
 function heads(){
-  $('nfav').textContent=`รายการดาว (${favs.length})`;$('ttl').replaceChildren(el('span',V.sym),star(key(V.m,V.sym)));
+  $('ttl').replaceChildren(el('span',V.sym),star(key(V.m,V.sym)));
   $('tfs').replaceChildren(...(V.m==='c'?Object.keys(TF):['1d']).map(k=>{const b=btn(TF[k][0],()=>go(V.m,V.sym,k));b.setAttribute('aria-pressed',k===tfOf());return b}));
 }
-function go(m,sym,tf){V={...V,m,sym,tf:m==='c'&&tf?tf:V.tf};save('sig-view',V);pmk=m;$('sym').value='';closePanel();$('sym').blur();setView('detail',1);heads();form();full()}
+function go(m,sym,tf){V={...V,m,sym,tf:m==='c'&&tf?tf:V.tf};save('sig-view',V);pmk=m;$('sym').value='';closePanel();$('sym').blur();setView('detail',1);heads();form();dlong();full()}
 function fail(m){$('err').hidden=!m;$('err').firstElementChild.textContent=m||''}
 function clear(){for(const i of['levels','conds','cmp','trades'])$(i).replaceChildren();$('btinfo').textContent=$('btwarn').textContent='';draw(null)}
 async function full(){
@@ -345,15 +435,16 @@ function form(){
 }
 function changed(){save('sig-set',S);render();clearTimeout(changed.t);changed.t=setTimeout(()=>scanFav(),800)}
 $('reset').onclick=()=>{S={...D2};form();changed()};
-$('reload').onclick=()=>{metaAt=0;full();scanFav()};
+$('reload').onclick=()=>{metaAt=0;full();scanFav();loadScan()};
 $('nfav').onclick=()=>setView('fav',1);$('ndet').onclick=()=>setView('detail',1);
-addEventListener('hashchange',()=>setView(location.hash==='#favorites'?'fav':'detail'));
+addEventListener('hashchange',()=>setView(fromHash()));
+const fromHash=()=>({'#detail':'detail','#long':'long'})[location.hash]||'fav';$('nlong').onclick=()=>setView('long',1);
 const ro=new ResizeObserver(()=>draw());ro.observe($('cv'));
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>draw());
 let m=0,lastFav=Date.now();const all=()=>{lastFav=Date.now();scanFav()};
-setInterval(()=>{if(document.hidden&&!S.sound)return;if(view==='detail')refresh();if(++m%5===0)all()},60000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(Date.now()-loadedAt>30000)refresh();if(Date.now()-lastFav>3e5)all()});
-heads();form();dash();setView(location.hash==='#detail'||!favs.length?'detail':'fav');full();scanFav();
+setInterval(()=>{if(document.hidden&&!S.sound)return;if(view==='detail')refresh();if(++m%5===0)all();if(Date.now()-scAt>18e5)loadScan()},60000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(Date.now()-loadedAt>30000)refresh();if(Date.now()-lastFav>3e5)all();if(Date.now()-scAt>18e5)loadScan()});
+heads();form();dash();setView(fromHash());buys();longs();dlong();full();scanFav();loadScan();
 }
 </script>
 </body>

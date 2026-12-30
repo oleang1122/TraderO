@@ -52,6 +52,8 @@ def fetch(tickers):
 
 
 def main():
+    if os.environ.get("CRON", "").startswith("23 0"):
+        return  # รอบนี้สแกนคริปโตอย่างเดียว
     want = read_list()
     add_new_sp500(want)
     # รอบเย็นดึงเฉพาะหุ้นไทย รอบเช้าดึงเฉพาะหุ้นสหรัฐ กดรันเองดึงทั้งคู่
