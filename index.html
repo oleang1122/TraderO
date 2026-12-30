@@ -62,6 +62,8 @@ article{border:1px solid var(--line);border-radius:10px;padding:10px 14px 6px}.t
 .alert{border:2px solid #c65a00;border-radius:8px;padding:10px 14px;margin:12px 0}.alert:empty{display:none}#cbox label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}#cbox input{width:20px;height:20px;min-height:0;margin:0;flex:none}#cand h3{margin:14px 0 2px}#cbox span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 24px}
 .rng{position:relative;height:46px;margin:14px 0 6px}.rng div{position:absolute;top:20px;height:10px;border-radius:5px;background:var(--e2);opacity:.45}.rng i,.rng b{position:absolute;width:3px;margin-left:-1px;top:13px;height:24px;background:var(--e2)}.rng b{background:var(--ink)}
 #sd summary{cursor:pointer;font-size:18px;font-weight:600;padding-block:18px}#dsum{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:2px 0 14px}#dsum b{font-size:28px;margin-right:4px}
+#vfd{border:1px solid var(--line);border-radius:8px;padding:0 14px}#vfd[open]{padding-bottom:14px}#vfd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+th button{border:0;background:none;padding:0 2px;color:inherit;font-size:inherit;min-height:44px;white-space:nowrap}th[aria-sort] button{color:var(--ink);font-weight:700}.sc{display:inline-block;min-width:40px;text-align:center}
 </style>
 </head>
 <body>
@@ -77,7 +79,7 @@ article{border:1px solid var(--line);border-radius:10px;padding:10px 14px 6px}.t
 <section><h2>รายการดาว</h2><div id="filters"></div><p class="mut" id="dtime" style="margin-top:10px">กำลังเช็กสัญญาณ</p><div id="groups"></div><p id="dempty" style="padding:20px 0"></p></section></main>
 <main class="w" id="long" hidden>
 <section id="hold" style="padding-top:12px"><h2>ตัวที่ถืออยู่</h2><p class="mut">แบบ VI เตือนขายเมื่อราคาสูงกว่าช่วงมูลค่าทั้งช่วงหรือพื้นฐานไม่ผ่าน แบบเทรนด์เตือนเมื่อราคาปิดสิ้นเดือนต่ำกว่าค่าเฉลี่ย 10 เดือน คริปโตและกองทุนใช้แบบเทรนด์เสมอ รายการเก็บในเครื่องนี้เท่านั้น</p><div id="undo"></div><div class="cards" id="hcards"></div>
-<form id="hform"><label>ชื่อเหรียญหรือหุ้น<input id="hs" list="hl" autocomplete="off" autocapitalize="characters" placeholder="เช่น PTT"></label><datalist id="hl"></datalist><label>ราคาที่ซื้อ<input id="hp" type="number" step="any" min="0" inputmode="decimal"></label><label>จำนวน (ไม่ใส่ก็ได้)<input id="hq" type="number" step="any" min="0" inputmode="decimal"></label><label>วันที่ซื้อ<input id="hd" type="date"></label><label>เกณฑ์ขายที่จะใช้<select id="hst"><option value="vi">VI: ดูมูลค่าและพื้นฐาน</option><option value="lt">เทรนด์: ค่าเฉลี่ย 10 เดือน</option></select></label><button>เพิ่มรายการ</button></form><p class="no" id="herr" role="alert"></p></section>
+<form id="hform"><label>ชื่อเหรียญหรือหุ้น<input id="hs" list="hl" autocomplete="off" autocapitalize="characters" placeholder="เช่น PTT"></label><datalist id="hl"></datalist><label>ตลาด<select id="hm"><option value="">หาจากชื่อ</option><option value="th">หุ้นไทย</option><option value="us">หุ้นสหรัฐ</option><option value="c">คริปโต</option></select></label><label>ราคาที่ซื้อ<input id="hp" type="number" step="any" min="0" inputmode="decimal"></label><label>จำนวน (ไม่ใส่ก็ได้)<input id="hq" type="number" step="any" min="0" inputmode="decimal"></label><label>วันที่ซื้อ<input id="hd" type="date"></label><label>เกณฑ์ขายที่จะใช้<select id="hst"><option value="vi">VI: ดูมูลค่าและพื้นฐาน</option><option value="lt">เทรนด์: ค่าเฉลี่ย 10 เดือน</option></select></label><button>เพิ่มรายการ</button></form><p class="no" id="herr" role="alert"></p></section>
 <section><h2>สัดส่วนพอร์ตที่ถืออยู่</h2><div class="grid"><label>ไม่เกินต่อตัว (%)<input id="w1" type="number" min="1" max="100" step="any" inputmode="decimal"></label><label>ไม่เกินต่อธุรกิจ (%)<input id="w2" type="number" min="1" max="100" step="any" inputmode="decimal"></label><label>เงินสดที่กันไว้ (บาท)<input id="w3" type="number" min="0" step="any" inputmode="decimal"></label><label>1 USD เท่ากับกี่บาท<input id="w4" type="number" min="1" step="any" inputmode="decimal"></label></div><p id="wnote" class="mut" style="margin-top:12px"></p><div class="alert" id="walert"></div><div class="two"><div id="wone"></div><div id="wsec"></div></div></section>
 <section id="cand"><h2>ลองจัดพอร์ตจากตัวที่ผ่านเกณฑ์</h2><label style="max-width:360px;margin-bottom:10px">คัดด้วยเกณฑ์<select id="cmode"><option value="vi">VI: พื้นฐานผ่าน และราคาต่ำกว่ามูลค่าเกินส่วนเผื่อ</option><option value="lt">เทรนด์ยาวขาขึ้น และพื้นฐานผ่าน</option><option value="both">ผ่านทั้ง VI และเทรนด์ยาว</option></select></label><p class="mut">กองทุนแสดงเมื่อเทรนด์ยาวเป็นขาขึ้น เรียงตามธุรกิจ ไม่ได้เรียงตามความน่าซื้อ เลือกเองได้ แล้วเว็บจะแบ่งเงินเท่ากันทุกตัว</p>
 <div class="bar" id="ctabs" style="margin-top:12px"></div><p class="mut" id="cnote"></p><div id="cbox" style="max-height:440px;overflow-y:auto"></div>
@@ -88,8 +90,12 @@ article{border:1px solid var(--line);border-radius:10px;padding:10px 14px 6px}.t
 <main class="w" id="vi" hidden><section style="padding-top:12px"><h2>คัดหุ้นแบบ VI: ราคาเทียบมูลค่า</h2>
 <div class="bar" id="vtabs"></div><div class="grid"><label>ธุรกิจ<select id="vsec"></select></label><label>ส่วนเผื่อความผิดพลาด (%)<input id="vm" type="number" min="0" max="80" step="any" inputmode="decimal"></label><label>ผลตอบแทนที่ต้องการต่อปี (%)<input id="vr" type="number" min="5" max="25" step="any" inputmode="decimal"></label></div>
 <div class="grid" style="margin-top:8px"><label class="chk"><input type="checkbox" id="vf">ผ่านเกณฑ์พื้นฐานเท่านั้น</label><label class="chk"><input type="checkbox" id="vd">ราคาต่ำกว่ามูลค่าเกินส่วนเผื่อ</label><label class="chk"><input type="checkbox" id="vh">ซ่อนตัวที่ประเมินได้ไม่แน่นอน</label><label class="chk"><input type="checkbox" id="vl">ซ่อนหุ้นที่ซื้อขายน้อย</label></div>
-<p class="mut" id="vnote" style="margin-top:8px"></p><div class="tw"><table id="vtab"></table></div><button type="button" id="vmore" hidden>แสดงเพิ่ม</button>
-<div class="warn"><p>มูลค่าคือค่ากลางของ 3 วิธี: P/E กลางของหุ้นธุรกิจเดียวกัน, P/E ของตัวเองในอดีต และกำไรในอนาคตคิดลดเป็นเงินวันนี้ ทั้งหมดใช้กำไรเฉลี่ยจากปีล่าสุดกับ 3 ปีหลัง เพื่อไม่ให้กำไรพิเศษปีเดียวทำให้เพี้ยน</p><p style="margin-top:8px">หุ้นที่ซื้อขายน้อย คือเฉลี่ยไม่ถึง 5 ล้านบาทต่อวัน (หุ้นสหรัฐ 5 ล้านดอลลาร์) อาจซื้อหรือขายไม่ได้ในราคาที่ต้องการ</p><p style="margin-top:8px">เป็นการประเมินหยาบจากตัวเลขย้อนหลัง ยังไม่ได้ทดสอบย้อนหลัง หุ้นที่ดูถูกอาจถูกเพราะธุรกิจกำลังแย่ลง และหุ้นที่โตเร็วมักดูแพงกว่าจริง ใช้เลือกตัวไปอ่านงบต่อ ไม่ใช่คำแนะนำให้ซื้อ</p></div></section></main>
+<label class="chk"><input type="checkbox" id="vu">ซ่อนตัวที่ประเมินมูลค่าไม่ได้</label>
+<h3 style="margin-top:14px">ชุดตัวกรองสำเร็จรูป</h3><div class="bar" id="vpre"></div>
+<details id="vfd"><summary id="vfs">ตัวกรองเพิ่มเติม</summary><div class="grid" id="vflt" style="margin-top:10px"></div></details>
+<div class="grid" style="margin-top:14px"><label>จัดอันดับตาม<select id="vsort"></select></label><label>ลำดับ<select id="vdir"><option value="-1">มากไปน้อย</option><option value="1">น้อยไปมาก</option></select></label></div>
+<p class="mut" id="vnote" style="margin-top:12px"></p><p id="vempty"></p><div class="tw"><table id="vtab"></table></div><button type="button" id="vmore" hidden>แสดงเพิ่ม</button>
+<div class="warn"><p>คะแนนคุณภาพ 0-10: กำไรสม่ำเสมอ 3, กำไรเติบโต 2, ROE 2.5, หนี้ 1.5 และปันผล 1 คะแนน ธุรกิจการเงินไม่คิดข้อหนี้แล้วปรับฐานให้เต็ม 10 เป็นสูตรของเว็บนี้เอง ไม่ใช่ Jitta Score ใช้งบราว 4 ปี และยังไม่ได้ทดสอบว่าคะแนนสูงแล้วราคาจะขึ้น</p><p style="margin-top:8px">มูลค่าคือค่ากลางของ 3 วิธี: P/E กลางของหุ้นธุรกิจเดียวกัน, P/E ของตัวเองในอดีต และกำไรในอนาคตคิดลดเป็นเงินวันนี้ ทั้งหมดใช้กำไรเฉลี่ยจากปีล่าสุดกับ 3 ปีหลัง เพื่อไม่ให้กำไรพิเศษปีเดียวทำให้เพี้ยน</p><p style="margin-top:8px">หุ้นที่ซื้อขายน้อย คือเฉลี่ยไม่ถึง 5 ล้านบาทต่อวัน (หุ้นสหรัฐ 5 ล้านดอลลาร์) อาจซื้อหรือขายไม่ได้ในราคาที่ต้องการ</p><p style="margin-top:8px">เป็นการประเมินหยาบจากตัวเลขย้อนหลัง ยังไม่ได้ทดสอบย้อนหลัง หุ้นที่ดูถูกอาจถูกเพราะธุรกิจกำลังแย่ลง และหุ้นที่โตเร็วมักดูแพงกว่าจริง ใช้เลือกตัวไปอ่านงบต่อ ไม่ใช่คำแนะนำให้ซื้อ</p></div></section></main>
 <div id="detail">
 <div class="w"><div id="ttl"></div><div id="dsum"></div><div class="bar" id="tfs"></div></div>
 <div id="err" role="alert" hidden><div class="w"></div></div>
@@ -301,7 +307,7 @@ function card(k){
 
 // ---------- ผลสแกนทุกตัว และถือยาว ----------
 const SC={},SCE={};let bmk='all',lmk='fav',lmax=50,holds=load('sig-hold',[]),scAt=0;
-const nameOf=(m,s)=>m==='c'?'':meta?.list.find(x=>x.m===m&&x.s===s)?.n||'',cell=(...a)=>{const t=el('td');t.append(...a);return t},pill=(t,c)=>el('span',t,'pill '+c);
+const nameOf=(m,s)=>m==='c'?'':metaOf(m,s)?.n||'',cell=(...a)=>{const t=el('td');t.append(...a);return t},pill=(t,c)=>el('span',t,'pill '+c);
 const scOf=k=>{const[m,s]=un(k);return SC[m]?.map.get(s)},scOld=m=>SC[m]&&Date.now()-SC[m].at>(m==='c'?2.5:4)*864e5;
 async function loadScan(){
   scAt=Date.now();loadFund();loadVal();loadMeta().then(()=>{buys();longs()},()=>{});
@@ -341,7 +347,7 @@ function cands(){
   tabs('ctabs',[['th','หุ้นไทย'],['us','หุ้นสหรัฐ']].map(([m,t])=>[m,t+(FD&&SC[m]?` (${pass(m).length})`:'')]),cmk,m=>{cmk=m;cands()});
   $('cmode').value=P2.mode;const a=FD?pass(cmk):[],G={};for(const r of a)(G[sector(key(cmk,r.s))]??=[]).push(r);const n=(SC[cmk]?.rows||[]).filter(r=>FD?.[key(cmk,r.s)]).length;
   $('cnote').textContent=FDE||(!FD||!SC[cmk]?SCE[cmk]||'กำลังโหลด':`ผ่าน ${a.length} จาก ${SC[cmk].rows.length} ตัว`+(n<SC[cmk].rows.length?` มีข้อมูลพื้นฐานแล้ว ${n} ตัว`:''));
-  const y=$('cbox').scrollTop;$('cbox').replaceChildren(...Object.keys(G).sort((x,z)=>x.localeCompare(z,'th')).map(s=>{const d=el('div');d.append(el('h3',s),...G[s].map(r=>{const k=key(cmk,r.s),l=el('label'),i=el('input');i.type='checkbox';i.id='p-'+k;i.checked=P2.pick.includes(k);i.onchange=()=>{P2.pick=i.checked?[...P2.pick,k]:P2.pick.filter(x=>x!==k);save('sig-port',P2);plan()};l.append(i,el('b',r.s),el('span',nameOf(cmk,r.s),'mut'));return l}));return d}));$('cbox').scrollTop=y;plan();
+  const y=$('cbox').scrollTop;$('cbox').replaceChildren(...Object.keys(G).sort((x,z)=>x.localeCompare(z,'th')).map(s=>{const d=el('div');d.append(el('h3',s),...G[s].map(r=>{const k=key(cmk,r.s),l=el('label'),i=el('input');i.type='checkbox';i.id='p-'+k;i.checked=P2.pick.includes(k);i.onchange=()=>{P2.pick=i.checked?[...P2.pick,k]:P2.pick.filter(x=>x!==k);save('sig-port',P2);plan()};l.append(i,el('b',r.s),el('span',nameOf(cmk,r.s),'mut'));{const Q=score(k);if(Q)l.append(scCell(Q.s))};return l}));return d}));$('cbox').scrollTop=y;plan();
 }
 function plan(){
   const p=P2.pick.filter(scOf),amt=+P2.amt||0,T=$('cplan');T.replaceChildren();alerts('calert',[]);$('csum').textContent='';
@@ -388,7 +394,7 @@ function longs(){
   $('nlong').textContent='ถือยาว'+(holds.length?` (${holds.length})`:'');
   $('hcards').replaceChildren(...st.map(([h,z])=>{const[m,s]=un(h.k),r=scOf(h.k),c=el('article'),t=el('div',null,'top');t.append(who(m,s),pill(z.t,z.c));t.style.alignItems='center';c.append(t);if(z.x)c.append(el('p',z.x,'act2'));
     c.append(kv('ซื้อ '+when(Date.parse(h.d+'T12:00:00Z'),1),fp(h.p)+' '+MK[m].cur));
-    if(r){const g=r.p/h.p-1;c.append(kv('ราคาปิดล่าสุด',fp(r.p)),kv('กำไรหรือขาดทุน',pc(g,1)+(h.q?` (${g>0?'+':''}${money((r.p-h.p)*h.q)})`:''),g>=0?'ok':'no'));const f=fund(h.k);if(!f.na)c.append(kv('พื้นฐาน',f.t,f.c));if(vimode(h)){const v=val(h.k);if(!v.x)c.append(kv('มูลค่าประเมิน',fp(tick(m,v.mid))))}else if(r.lt?.x&&!z.sell)c.append(kv('จุดขายสิ้นเดือนนี้ ถ้าปิดต่ำกว่า',fp(r.lt.x)))}
+    if(r){const g=r.p/h.p-1;c.append(kv('ราคาปิดล่าสุด',fp(r.p)),kv('กำไรหรือขาดทุน',pc(g,1)+(h.q?` (${g>0?'+':''}${money((r.p-h.p)*h.q)})`:''),g>=0?'ok':'no'));const f=fund(h.k),Q=score(h.k);if(Q)c.append(kv('คะแนนคุณภาพ',nm(Q.s,1)+' จาก 10'));if(!f.na)c.append(kv('พื้นฐาน',f.t,f.c));if(vimode(h)){const v=val(h.k);if(!v.x)c.append(kv('มูลค่าประเมิน',fp(tick(m,v.mid))))}else if(r.lt?.x&&!z.sell)c.append(kv('จุดขายสิ้นเดือนนี้ ถ้าปิดต่ำกว่า',fp(r.lt.x)))}
     c.append(kv('เกณฑ์ขายที่ใช้',vimode(h)?'VI':'เทรนด์ 10 เดือน'));if(m!=='c'&&!isFund(h.k))c.append(btn(vimode(h)?'เปลี่ยนเป็นเกณฑ์เทรนด์ 10 เดือน':'เปลี่ยนเป็นเกณฑ์ VI',()=>{h.s=vimode(h)?'lt':'vi';save('sig-hold',holds);longs()},'tf'));
     c.append(btn('ลบ หรือขายแล้ว',()=>{const i=holds.indexOf(h);holds=holds.filter(x=>x!==h);save('sig-hold',holds);longs();$('undo').replaceChildren(el('span','ลบ '+s+' แล้ว '),btn('เลิกทำ',()=>{holds.splice(i,0,h);save('sig-hold',holds);$('undo').replaceChildren();longs()}))},'tf'));return c}));
   if(!holds.length)$('hcards').append(el('p','ยังไม่มีรายการ เพิ่มตัวที่ซื้อไว้ด้านล่าง แล้วเว็บจะบอกเมื่อถึงเกณฑ์ขาย'));
@@ -403,10 +409,9 @@ function longs(){
 $('lmore').onclick=()=>{lmax+=100;longs()};$('sellb').onclick=()=>setView('long',1);
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 $('hform').onsubmit=e=>{e.preventDefault();const v=$('hs').value.trim().toUpperCase(),p=parseFloat($('hp').value),d=$('hd').value||today();
-  const c=[hold0,...['th','us','c'].flatMap(m=>[key(m,v),...(m==='c'?[key(m,v+'USDT')]:[])])].filter(k=>k&&(un(k)[1]===v||un(k)[1]===v+'USDT')),k=c.find(scOf);
-  $('herr').textContent=!v?'ใส่ชื่อก่อน':!k?'ไม่พบชื่อนี้ในผลสแกน เลือกจากรายชื่อที่ขึ้นมา':!(p>0)?'ใส่ราคาที่ซื้อ':d>today()?'วันที่ซื้อต้องไม่เกินวันนี้':'';if($('herr').textContent)return;
-  holds=[...holds,{id:Date.now(),k,p,q:parseFloat($('hq').value)||0,d,s:$('hst').value}];save('sig-hold',holds);e.target.reset();hold0='';longs()};
-let hold0='';
+  const M=$('hm').value,c=['th','us','c'].filter(m=>!M||m===M).flatMap(m=>[key(m,v),...(m==='c'?[key(m,v+'USDT')]:[])]).filter(scOf),many=c.length>1,k=c[0];
+  $('herr').textContent=!v?'ใส่ชื่อก่อน':!k?'ไม่พบชื่อนี้ในผลสแกน เลือกจากรายชื่อที่ขึ้นมา':many?'ชื่อนี้มีใน '+c.map(x=>MK[un(x)[0]].name).join(' และ ')+' เลือกตลาดก่อน':!(p>0)?'ใส่ราคาที่ซื้อ':d>today()?'วันที่ซื้อต้องไม่เกินวันนี้':'';if($('herr').textContent)return;
+  holds=[...holds,{id:Date.now(),k,p,q:parseFloat($('hq').value)||0,d,s:$('hst').value}];save('sig-hold',holds);e.target.reset();longs()};
 function dlong(){
   const k=key(V.m,V.sym),r=scOf(k),L=r?.lt,b=$('dlong');b.replaceChildren();
   if(!r)return b.append(el('p',V.m==='c'&&!V.sym.endsWith('USDT')?'โหมดถือยาวของคริปโตรองรับเฉพาะคู่ USDT':SCE[V.m]||(SC[V.m]?'ไม่มีผลสแกนของตัวนี้':'กำลังโหลด'),'mut'));
@@ -415,8 +420,9 @@ function dlong(){
   else b.append(kv('สถานะสิ้นเดือน '+when(L.me,1),L.on?'เหนือค่าเฉลี่ย 10 เดือน':'ใต้ค่าเฉลี่ย 10 เดือน เข้าเกณฑ์ขายแบบเทรนด์',L.on?'ok':'no'),kv('เป็นแบบนี้ตั้งแต่สิ้นเดือน',when(L.since,1)),kv(L.on?'จุดขายสิ้นเดือนนี้ ถ้าปิดต่ำกว่า':'กลับขึ้นเหนือเกณฑ์ ถ้าปิดสิ้นเดือนนี้ไม่ต่ำกว่า',fp(L.x)));
   b.append(kv('ในอดีตกำไรเมื่อถือ 1 ปี / 3 ปี / 5 ปี',o.join(' / ')),kv(`เคยลงหนักสุดใน ${L.y} ปี`,Math.round(L.dd*100)+'%'));
   if(V.m!=='c'){const x=metaOf(V.m,V.sym)?.tv;if(x!=null)b.append(kv('ซื้อขายเฉลี่ยต่อวัน 20 วัน',tvt(x)+' '+MK[V.m].cur+(thin(V.m,V.sym)?' น้อย อาจขายยาก':''),thin(V.m,V.sym)?'no':''))}
+  const Q=score(k);if(Q)b.append(kv('คะแนนคุณภาพ',nm(Q.s,1)+' จาก 10'),...Q.P.map(([t,w,v,d])=>kv('  '+t+' ('+d+')',v===null?'ไม่นำมาคิด':nm(v,1)+' จาก '+w)));
   const f=fund(k);if(f.f){const y=(v,t)=>[v===null?'ไม่มีข้อมูล':t+(v?' ผ่าน':' ไม่ผ่าน'),v===null?'mut':v?'ok':'no'],N=f.f.ni;b.append(kv('พื้นฐานรวม',f.t,f.c),kv('ธุรกิจ',sector(k)),kv('กำไรสุทธิเป็นบวก',...y(f.a[0],`${N.filter(x=>x[1]>0).length} จาก ${N.length} ปี`)),kv('ROE',...y(f.a[1],pc(f.f.roe))),f.fin?kv('หนี้ต่อทุน','ไม่ใช้กับธุรกิจการเงิน','mut'):kv('หนี้ต่อทุน',...y(f.a[2],nm(f.f.de/100)+' เท่า')));if(f.f.pe>0)b.append(kv('P/E',nm(f.f.pe,1)))}else if(!k.startsWith('c:'))b.append(kv('พื้นฐาน',f.t,'mut'));
-  const a=btn('บันทึกว่าถืออยู่',()=>{hold0=k;$('hs').value=V.sym;$('hp').value=r.p;$('hd').value=today();setView('long',1);$('hform').scrollIntoView({block:'center'});$('hp').focus()});a.style.marginTop='12px';b.append(a);
+  const a=btn('บันทึกว่าถืออยู่',()=>{$('hs').value=V.sym;$('hm').value=V.m;$('hp').value=r.p;$('hd').value=today();setView('long',1);$('hform').scrollIntoView({block:'center'});$('hp').focus()});a.style.marginTop='12px';b.append(a);
 }
 
 // ---------- หน้า VI ----------
@@ -424,7 +430,7 @@ let VL=null,VLE='',vmk='th',vmax=40,VS={m:30,r:9,f:true,d:false,h:true,l:true,..
 async function loadVal(){try{VL=await stockFile('value.json?t='+Math.floor(Date.now()/3e5));VLE=''}catch{VLE='ยังไม่มีข้อมูลมูลค่า รอ GitHub ทำงานเสร็จก่อน'}vis();dval();longs()}
 // กำไรในอนาคตคิดลด: โตตามอดีต (จำกัด 0-10%) 5 ปี แล้วโต 3% ต่อปี หักส่วนที่ต้องลงทุนกลับ
 function dcf(z){const r=Math.max(VS.r,5)/100,R=Math.min(.3,Math.max(.05,z.roe??.1)),T=.03,g=Math.min(.1,Math.max(0,z.g),R*.8);let v=0,e=z.E;for(let t=1;t<=5;t++){e*=1+g;v+=e*(1-g/R)/(1+r)**t}return v+e*(1+T)*(1-T/R)/(r-T)/(1+r)**5}
-const DAYS=864e5,LIQ={th:5e6,us:5e6},metaOf=(m,s)=>meta?.list.find(x=>x.m===m&&x.s===s),thin=(m,s)=>{const v=metaOf(m,s)?.tv;return m!=='c'&&v!=null&&v<LIQ[m]},tvt=v=>v>=1e6?nm(v/1e6,1)+' ล้าน':v>=0?nm(v/1e3,0)+' พัน':'-';
+const DAYS=864e5,LIQ={th:5e6,us:5e6},metaOf=(m,s)=>{if(metaOf.src!==meta){metaOf.src=meta;metaOf.map=new Map((meta?.list||[]).map(x=>[x.m+':'+x.s,x]))}return metaOf.map.get(m+':'+s)},thin=(m,s)=>{const v=metaOf(m,s)?.tv;return m!=='c'&&v!=null&&v<LIQ[m]},tvt=v=>v>=1e6?nm(v/1e6,1)+' ล้าน':v>=0?nm(v/1e3,0)+' พัน':'-';
 function val(k){
   const z=VL?.rows[k],r=scOf(k);if(!z)return{x:VLE||(VL?'ไม่มีข้อมูล':'กำลังโหลด')};if(z.x)return{x:z.x};if(!r||scOld(un(k)[0]))return{x:'ไม่มีราคาล่าสุด'};if(Date.parse(SC[un(k)[0]].last)-Date.parse(r.d)>10*DAYS)return{x:'ไม่มีการซื้อขายเกิน 10 วัน'};
   const w=[['P/E ธุรกิจเดียวกัน',z.peer*z.E,(z.all?'ใช้ P/E กลางทั้งตลาด ':'P/E กลาง ')+nm(z.peer,1)+' เท่า'],['P/E ของตัวเองในอดีต',z.own?z.own*z.E:null,z.own?'P/E กลาง '+nm(z.own,1)+' เท่า':'ข้อมูลไม่พอ'],['กำไรอนาคตคิดลด',dcf(z),`คิดลด ${VS.r}% ต่อปี`]],a=w.map(x=>x[1]).filter(v=>v>0).sort((x,y)=>x-y),n=a.length,mid=(a[(n-1)>>1]+a[n>>1])/2;
@@ -432,23 +438,57 @@ function val(k){
 }
 const vtag=v=>v.r.p<=v.buy?['ต่ำกว่ามูลค่าเกินส่วนเผื่อ','up']:v.off>0?['ต่ำกว่ามูลค่าเล็กน้อย','wait']:['สูงกว่ามูลค่า','dn'];
 const caut=v=>[v.z.dn?'กำไรปีล่าสุดลดลงเกิน 10%':'',v.z.sp?'กำไรแกว่งมาก':'',v.wide?'3 วิธีให้ผลต่างกันมาก':'',v.z.dr/v.r.p>.12?'ปันผลสูงผิดปกติ อาจจ่ายครั้งเดียว':''].filter(Boolean);
+// คะแนนคุณภาพ 0-10 จากงบ
+const lin=(v,a,b,w)=>Math.min(1,Math.max(0,(v-a)/(b-a)))*w;
+function score(k){
+  const f=FD?.[k];if(!f||k.startsWith('c:')||isFund(k)||/^ทรัสต์/.test(nameOf(...un(k)))||f.ni.length<3)return null;
+  const n=f.ni.map(x=>x[1]),up=n.slice(1).filter((v,i)=>v>n[i]).length/(n.length-1),pos=n.filter(v=>v>0).length/n.length,a=n[0],z=n.at(-1),fin=f.sec==='Financial Services',pay=f.eps>0&&f.dr>0?f.dr/f.eps:null;
+  const P=[['กำไรสม่ำเสมอ',3,pos*1.5+up*pos*1.5,`บวก ${n.filter(v=>v>0).length} จาก ${n.length} ปี`],['กำไรเติบโต',2,a>0&&z>0?lin((z/a)**(1/(n.length-1))-1,0,.15,2):0,a>0&&z>0?pc((z/a)**(1/(n.length-1))-1,1)+' ต่อปี':'เคยขาดทุน'],['ROE',2.5,f.roe===null?null:lin(f.roe,.05,.2,2.5),f.roe===null?'ไม่มีข้อมูล':pc(f.roe)],
+    ...(fin?[]:[['หนี้',1.5,f.de===null?null:lin(-f.de,-200,-50,1.5),f.de===null?'ไม่มีข้อมูล':nm(f.de/100)+' เท่าของทุน']]),['ปันผล',1,!(f.dr>0)?0:pay!==null&&pay<=1?1:.5,!(f.dr>0)?'ไม่จ่าย':pay===null?'จ่ายทั้งที่ไม่มีกำไร':'จ่าย '+pc(pay)+' ของกำไร']];
+  const ok=P.filter(x=>x[2]!==null),w=ok.reduce((v,x)=>v+x[1],0);if(w<7)return null;return{s:ok.reduce((v,x)=>v+x[2],0)/w*10,P,w};
+}
+const scCell=v=>v==null?'-':el('span',nm(v,1),'pill sc '+(v>=7?'up':v>=4?'wait':'dn'));
+const MET=[['off','ราคาเทียบมูลค่า (ต่ำกว่ากี่ %)',-1],['score','คะแนนคุณภาพ',-1],['pe','P/E',1],['pb','P/BV',1],['roe','ROE',-1],['dy','ปันผล',-1],['g','กำไรโตต่อปี',-1],['de','หนี้ต่อทุน',1],['w1','โอกาสกำไรเมื่อถือ 1 ปีในอดีต',-1],['dd','เคยลงหนักสุด',1],['tv','มูลค่าซื้อขายต่อวัน',-1],['p','ราคาปิด',1]];
+// [ค่า, ป้าย, 1 = อย่างน้อย / -1 = ไม่เกิน, ตัวคูณ]
+const FLT=[['score','คะแนนอย่างน้อย (0-10)',1,1],['off','ต่ำกว่ามูลค่าอย่างน้อย (%)',1,.01],['pe','P/E ไม่เกิน (เท่า)',-1,1],['pb','P/BV ไม่เกิน (เท่า)',-1,1],['roe','ROE อย่างน้อย (%)',1,.01],['dy','ปันผลอย่างน้อย (%)',1,.01],['g','กำไรโตอย่างน้อย (% ต่อปี)',1,.01],['de','หนี้ต่อทุนไม่เกิน (เท่า)',-1,1],['dd','เคยลงหนักสุดไม่เกิน (%)',-1,.01],['tv','ซื้อขายต่อวันอย่างน้อย (ล้าน)',1,1e6]];
+const PRE=[['เริ่มต้น',{},'off'],['คุณภาพดี ราคาไม่แพง',{score:7,off:0},'score'],['ปันผลสูง',{dy:5,score:6},'dy'],['เติบโต',{g:10,roe:15},'g'],['ต่ำกว่ามูลค่าบัญชี',{pb:1,score:5},'pb']];
+VS={q:{},tr:'',sort:'off',dir:-1,u:true,pre:0,...VS};
+function vrow(k){
+  const[m,s]=un(k),r=scOf(k),f=FD?.[k]||{},v=val(k),p=r?.p,n=f.ni||[],a=n[0]?.[1],z=n.at(-1)?.[1];
+  return{k,m,s,r,v,f,p,score:score(k)?.s??null,off:v.x?null:v.off,pe:f.eps>0?p/f.eps:null,pb:f.bv>0?p/f.bv:null,roe:f.roe??null,dy:f.dr>0?f.dr/p:f.v===2?0:null,g:n.length>=3&&a>0&&z>0?(z/a)**(1/(n.length-1))-1:null,de:f.de==null||f.sec==='Financial Services'?null:f.de/100,w1:r?.lt?.w?.[0]??null,dd:r?.lt?.dd??null,tv:metaOf(m,s)?.tv??null,on:r?.lt?.on};
+}
 function vis(){
   tabs('vtabs',[['th','หุ้นไทย'],['us','หุ้นสหรัฐ']],vmk,m=>{vmk=m;vmax=40;$('vsec').value='';vis()});
-  for(const[i,k]of[['vm','m'],['vr','r']])if(document.activeElement!==$(i))$(i).value=VS[k];$('vf').checked=VS.f;$('vd').checked=VS.d;$('vh').checked=VS.h;$('vl').checked=VS.l;
-  const all=VL&&SC[vmk]?Object.keys(VL.rows).filter(k=>un(k)[0]===vmk):[],secs=[...new Set(all.map(sector))].sort((a,b)=>a.localeCompare(b,'th')),cur=$('vsec').value;
-  $('vsec').replaceChildren(...['',...secs].map(s=>{const o=el('option',s||'ทุกธุรกิจ');o.value=s;return o}));$('vsec').value=secs.includes(cur)?cur:'';
-  const ok=all.map(k=>[k,val(k)]).filter(x=>!x[1].x),a=ok.filter(([k,v])=>(!VS.f||fund(k).ok)&&(!VS.d||v.r.p<=v.buy)&&(!VS.h||!v.z.sp&&!v.wide)&&(!VS.l||!thin(...un(k)))&&(!$('vsec').value||sector(k)===$('vsec').value)).sort((x,y)=>y[1].off-x[1].off);
-  $('vnote').textContent=VLE||(!VL||!SC[vmk]?SCE[vmk]||'กำลังโหลด':`แสดง ${a.length} ตัว ประเมินมูลค่าได้ ${ok.length} จาก ${all.length} ตัว เรียงจากราคาต่ำกว่ามูลค่ามากที่สุด`);
-  $('vmore').hidden=a.length<=vmax;$('vtab').hidden=!a.length;
-  $('vtab').replaceChildren(row('th',['ชื่อ','ราคาปิด','มูลค่าประเมิน','ราคาเทียบมูลค่า',`ราคาเมื่อเผื่อ ${VS.m}%`,'ช่วงมูลค่า','P/E','P/BV','ROE','ปันผล','กำไรโตต่อปี','เทรนด์ยาว',`ซื้อขายต่อวัน (${MK[vmk].cur})`,'ข้อควรระวัง']),...a.slice(0,vmax).map(([k,v])=>{const t=el('tr'),z=v.z,c=caut(v),w=cell(...(c.length?c.flatMap((s,i)=>i?[el('br'),s]:[s]):['-']));w.className=c.length?'no':'mut';
-    t.append(cell(who(...un(k))),cell(fp(v.r.p)),cell(el('b',fp(tick(vmk,v.mid)))),cell(pill(v.off>0?`ต่ำกว่า ${Math.round(v.off*100)}%`:`สูงกว่า ${Math.round(-v.off*100)}%`,vtag(v)[1])),cell(fp(tick(vmk,v.buy))),cell(fp(tick(vmk,v.lo))+' - '+fp(tick(vmk,v.hi))),cell(nm(v.r.p/z.eps,1)),cell(z.bv>0?nm(v.r.p/z.bv,1):'-'),cell(z.roe==null?'-':pc(z.roe)),cell(z.dr>0?pc(z.dr/v.r.p):'-'),cell(pc(z.g,1)),cell(v.r.lt?.on===undefined?'-':el('span',v.r.lt.on?'ขาขึ้น':'ขาลง',v.r.lt.on?'ok':'no')),cell((x=>x==null?'-':el('span',tvt(x),thin(...un(k))?'no':''))(metaOf(...un(k))?.tv)),w);return t}));
+  for(const[i,k]of[['vm','m'],['vr','r']])if(document.activeElement!==$(i))$(i).value=VS[k];
+  for(const[i,k]of[['vf','f'],['vd','d'],['vh','h'],['vl','l'],['vu','u']])$(i).checked=VS[k];
+  for(const[k]of FLT)if(document.activeElement!==$('q-'+k))$('q-'+k).value=VS.q[k]??'';$('q-tr').value=VS.tr;$('vsort').value=VS.sort;$('vdir').value=VS.dir;
+  tabs('vpre',PRE.map((x,i)=>[i,x[0]]),VS.pre,i=>{Object.assign(VS,{q:{...PRE[i][1]},tr:'',sort:PRE[i][2],dir:MET.find(x=>x[0]===PRE[i][2])[2],pre:i});if(!i)Object.assign(VS,{f:true,d:false,h:true,l:true,u:true});else Object.assign(VS,{d:false,f:false});vmax=40;save('sig-vi',VS);vis()});
+  const nf=Object.keys(VS.q).length+(VS.tr?1:0);$('vfs').textContent='ตัวกรองเพิ่มเติม'+(nf?` (ใช้อยู่ ${nf})`:'');
+  const ready=FD&&VL&&SC[vmk]&&!scOld(vmk),all=ready?SC[vmk].rows.map(r=>key(vmk,r.s)).filter(k=>!isFund(k)):[],secs=[...new Set(all.map(sector))].sort((a,b)=>a.localeCompare(b,'th')),cur=$('vsec').value;
+  $('vsec').replaceChildren(...['',...secs].map(s=>{const o=el('option',s||'ทุกธุรกิจ');o.value=s;return o}));$('vsec').value=secs.includes(cur)?cur:'';const sec=$('vsec').value;
+  const a=all.map(vrow).filter(x=>{const v=x.v;
+    if(sec&&sector(x.k)!==sec||VS.f&&!fund(x.k).ok||VS.u&&v.x||VS.l&&thin(x.m,x.s)||VS.d&&(v.x||v.r.p>v.buy)||VS.h&&!v.x&&(v.z.sp||v.wide))return false;
+    if(VS.tr&&x.on!==(VS.tr==='up'?1:0))return false;
+    return FLT.every(([k,,d,u])=>VS.q[k]===undefined||x[k]!==null&&d*x[k]>=d*VS.q[k]*u-1e-9)});
+  const S1=VS.sort,dir=+VS.dir;a.sort((x,y)=>x[S1]===null?(y[S1]===null?0:1):y[S1]===null?-1:(x[S1]-y[S1])*dir||x.s.localeCompare(y.s));
+  $('vnote').textContent=VLE||FDE||(!ready?SCE[vmk]||(scOld(vmk)?'ข้อมูลราคาเก่า จึงไม่แสดง':'กำลังโหลด'):`พบ ${a.length} จาก ${all.length} ตัว เรียงตาม${MET.find(x=>x[0]===S1)[1]} จาก${dir<0?'มากไปน้อย':'น้อยไปมาก'}`);
+  $('vempty').textContent=ready&&!a.length?'ไม่มีหุ้นที่ผ่านตัวกรองทั้งหมด ลองผ่อนเงื่อนไขบางข้อ':'';$('vmore').hidden=a.length<=vmax;$('vtab').hidden=!a.length;
+  const H=[['ชื่อ'],['คะแนน','score'],['ราคาปิด','p'],['มูลค่าประเมิน'],['ราคาเทียบมูลค่า','off'],[`ราคาเมื่อเผื่อ ${VS.m}%`],['P/E','pe'],['P/BV','pb'],['ROE','roe'],['ปันผล','dy'],['กำไรโตต่อปี','g'],['หนี้ต่อทุน','de'],['เทรนด์ยาว'],['ถือ 1 ปีกำไร','w1'],['เคยลงหนักสุด','dd'],[`ซื้อขายต่อวัน (${MK[vmk].cur})`,'tv'],['ข้อควรระวัง']],hr=el('tr');
+  for(const[t,k]of H){const c=el('th');if(k){c.append(btn(t+(k===S1?dir<0?' ↓':' ↑':''),()=>setSort(k,k===S1?-dir:MET.find(x=>x[0]===k)[2])));if(k===S1)c.setAttribute('aria-sort',dir<0?'descending':'ascending')}else c.textContent=t;hr.append(c)}
+  const N=(v,f)=>cell(v===null?'-':f(v));
+  $('vtab').replaceChildren(hr,...a.slice(0,vmax).map((x,i)=>{const t=el('tr'),v=x.v,c=v.x?[v.x]:caut(v),w=cell(...(c.length?c.flatMap((s,i)=>i?[el('br'),s]:[s]):['-'])),n=who(x.m,x.s);w.className=c.length?v.x?'mut':'no':'mut';n.firstChild.textContent=`${i+1}. ${x.s}`;
+    t.append(cell(n),cell(scCell(x.score)),cell(fp(x.p)),cell(v.x?'-':el('b',fp(tick(vmk,v.mid)))),cell(v.x?'-':pill(v.off>0?`ต่ำกว่า ${Math.round(v.off*100)}%`:`สูงกว่า ${Math.round(-v.off*100)}%`,vtag(v)[1])),cell(v.x?'-':fp(tick(vmk,v.buy))),N(x.pe,v=>nm(v,1)),N(x.pb,v=>nm(v,1)),N(x.roe,v=>pc(v)),N(x.dy,v=>v?pc(v):'ไม่จ่าย'),N(x.g,v=>pc(v,1)),N(x.de,v=>nm(v,1)),cell(x.on===undefined?'-':el('span',x.on?'ขาขึ้น':'ขาลง',x.on?'ok':'no')),N(x.w1,v=>Math.round(v*100)+'%'),N(x.dd,v=>Math.round(v*100)+'%'),N(x.tv,v=>el('span',tvt(v),thin(x.m,x.s)?'no':'')),w);return t}));
 }
+function setSort(k,d){VS.sort=k;VS.dir=d;vmax=40;save('sig-vi',VS);vis()}
+$('vsort').append(...MET.map(([k,t])=>{const o=el('option',t);o.value=k;return o}));$('vsort').onchange=()=>setSort($('vsort').value,MET.find(x=>x[0]===$('vsort').value)[2]);$('vdir').onchange=()=>setSort(VS.sort,+$('vdir').value);
+$('vflt').append(...FLT.map(([k,t])=>{const l=el('label',t),i=el('input');i.type='number';i.step='any';i.inputMode='decimal';i.id='q-'+k;i.placeholder='ไม่จำกัด';i.onchange=()=>{const v=parseFloat(i.value);VS.q={...VS.q};if(isFinite(v))VS.q[k]=v;else{delete VS.q[k];i.value=''}VS.pre=-1;vmax=40;save('sig-vi',VS);vis()};l.append(i);return l}));
+{const l=el('label','เทรนด์ยาว'),s=el('select');s.id='q-tr';for(const[v,t]of[['','ทั้งหมด'],['up','ขาขึ้น'],['dn','ขาลง']]){const o=el('option',t);o.value=v;s.append(o)}s.onchange=()=>{VS.tr=s.value;VS.pre=-1;save('sig-vi',VS);vis()};l.append(s);const b=btn('ล้างตัวกรองเพิ่มเติม',()=>{VS.q={};VS.tr='';VS.pre=-1;save('sig-vi',VS);vis()});b.style.alignSelf='end';$('vflt').append(l,b)}
 $('vmore').onclick=()=>{vmax+=60;vis()};$('vsec').onchange=vis;
 for(const[i,k,d,lo,hi]of[['vm','m',30,0,80],['vr','r',9,5,25]])$(i).onchange=()=>{const v=parseFloat($(i).value);VS[k]=isFinite(v)?Math.min(hi,Math.max(lo,v)):d;$(i).value=VS[k];save('sig-vi',VS);vis();dval();longs()};
-for(const[i,k]of[['vf','f'],['vd','d'],['vh','h'],['vl','l']])$(i).onchange=()=>{VS[k]=$(i).checked;save('sig-vi',VS);vis()};
+for(const[i,k]of[['vf','f'],['vd','d'],['vh','h'],['vl','l'],['vu','u']])$(i).onchange=()=>{VS[k]=$(i).checked;save('sig-vi',VS);vis()};
 function dsum(){
   const k=key(V.m,V.sym),r=scOf(k),b=$('dsum');b.replaceChildren();if(!r)return;b.append(el('b',fp(r.p)+' '+MK[V.m].cur));
-  if(V.m!=='c'&&!isFund(k)){const v=val(k);b.append(v.x?pill('ประเมินมูลค่าไม่ได้','wait'):pill(...vtag(v)));const f=fund(k);if(!f.na)b.append(pill('พื้นฐาน'+f.t,f.ok?'up':f.c==='no'?'dn':'wait'))}
+  if(V.m!=='c'&&!isFund(k)){const v=val(k);b.append(v.x?pill('ประเมินมูลค่าไม่ได้','wait'):pill(...vtag(v)));const q=score(k);if(q)b.append(pill('คะแนน '+nm(q.s,1)+'/10',q.s>=7?'up':q.s>=4?'wait':'dn'));const f=fund(k);if(!f.na)b.append(pill('พื้นฐาน'+f.t,f.ok?'up':f.c==='no'?'dn':'wait'))}
   if(r.lt?.on!==undefined)b.append(pill('เทรนด์ยาว'+(r.lt.on?'ขาขึ้น':'ขาลง'),r.lt.on?'up':'dn'));
 }
 function dval(){
