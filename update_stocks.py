@@ -63,7 +63,7 @@ def main():
         old = json.loads((OUT / "meta.json").read_text(encoding="utf-8"))
         up = old.get("up") or {m: old["updated"] for m in MARKET}
     except (OSError, ValueError, KeyError):
-        up = {}
+        old, up = {}, {}
     good = 0
     for m in todo:
         suffix, all_ = MARKET[m][0], [s for k, s in want if k == m]
@@ -104,7 +104,12 @@ def main():
         for f in (OUT / m).glob("*.json"):
             if (m, f.stem) not in want:
                 f.unlink()
-    meta = {"updated": int(time.time() * 1000), "up": up, "list": items}
+    try:
+        fx = round(float(yf.download("THB=X", period="5d", progress=False, multi_level_index=False)["Close"].dropna().iloc[-1]), 4)
+    except Exception as e:
+        print("::warning::ดึงค่าเงินไม่ได้", e)
+        fx = old.get("fx")
+    meta = {"fx": fx, "updated": int(time.time() * 1000), "up": up, "list": items}
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 

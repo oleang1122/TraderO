@@ -58,6 +58,8 @@ article{border:1px solid var(--line);border-radius:10px;padding:10px 14px 6px}.t
 .pill{white-space:nowrap;flex:none}.pill.wait{background:#5b636b}.pill.warn2{background:#a34f00}#sell{background:#b32626;color:#fff;padding:12px 0}#sell button{color:#fff;background:none;border:0;padding:0;text-align:left;font-weight:600;width:100%}
 #hold .cards{margin-top:14px}.kv{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:6px 0;font-size:15px}.act2{padding:8px 0;font-size:15px}
 #hform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end;margin-top:14px}#nav3 button{padding-inline:4px}
+.hb{margin:12px 0}.hb div{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.hb i{display:block;height:100%;background:var(--e2)}.hb.over i{background:#c65a00}.hb p{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.alert{border:2px solid #c65a00;border-radius:8px;padding:10px 14px;margin:12px 0}.alert:empty{display:none}#cbox label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}#cbox input{width:20px;height:20px;min-height:0;margin:0;flex:none}#cand h3{margin:14px 0 2px}#cbox span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 24px}
 </style>
 </head>
 <body>
@@ -74,6 +76,11 @@ article{border:1px solid var(--line);border-radius:10px;padding:10px 14px 6px}.t
 <main class="w" id="long" hidden>
 <section id="hold" style="padding-top:12px"><h2>ตัวที่ถืออยู่</h2><p class="mut">เกณฑ์ขาย: ราคาปิดสิ้นเดือนต่ำกว่าค่าเฉลี่ย 10 เดือน เช็กเดือนละครั้ง รายการนี้เก็บในเครื่องนี้เท่านั้น</p><div id="undo"></div><div class="cards" id="hcards"></div>
 <form id="hform"><label>ชื่อเหรียญหรือหุ้น<input id="hs" list="hl" autocomplete="off" autocapitalize="characters" placeholder="เช่น PTT"></label><datalist id="hl"></datalist><label>ราคาที่ซื้อ<input id="hp" type="number" step="any" min="0" inputmode="decimal"></label><label>จำนวน (ไม่ใส่ก็ได้)<input id="hq" type="number" step="any" min="0" inputmode="decimal"></label><label>วันที่ซื้อ<input id="hd" type="date"></label><button>เพิ่มรายการ</button></form><p class="no" id="herr" role="alert"></p></section>
+<section><h2>สัดส่วนพอร์ตที่ถืออยู่</h2><div class="grid"><label>ไม่เกินต่อตัว (%)<input id="w1" type="number" min="1" max="100" step="any" inputmode="decimal"></label><label>ไม่เกินต่อธุรกิจ (%)<input id="w2" type="number" min="1" max="100" step="any" inputmode="decimal"></label><label>เงินสดที่กันไว้ (บาท)<input id="w3" type="number" min="0" step="any" inputmode="decimal"></label><label>1 USD เท่ากับกี่บาท<input id="w4" type="number" min="1" step="any" inputmode="decimal"></label></div><p id="wnote" class="mut" style="margin-top:12px"></p><div class="alert" id="walert"></div><div class="two"><div id="wone"></div><div id="wsec"></div></div></section>
+<section id="cand"><h2>ลองจัดพอร์ตจากตัวที่ผ่านเกณฑ์</h2><p class="mut">ผ่านครบทั้งเทรนด์ยาวและพื้นฐาน เรียงตามธุรกิจ ไม่ได้เรียงตามความน่าซื้อ เลือกเองได้ แล้วเว็บจะแบ่งเงินเท่ากันทุกตัว</p>
+<div class="bar" id="ctabs" style="margin-top:12px"></div><p class="mut" id="cnote"></p><div id="cbox" style="max-height:440px;overflow-y:auto"></div>
+<div class="grid" style="margin-top:14px"><label>เงินที่จะจัดพอร์ต (บาท)<input id="camt" type="number" min="0" step="any" inputmode="decimal"></label></div><div class="alert" id="calert"></div><div class="tw"><table id="cplan"></table></div><p id="csum" style="margin-top:10px"></p>
+<p class="warn">เกณฑ์พื้นฐาน: กำไรสุทธิเป็นบวกทุกปีอย่างน้อย 3 ปีล่าสุด, ROE ตั้งแต่ 10% และหนี้ต่อทุนไม่เกิน 1.5 เท่า (ไม่ใช้ข้อหนี้กับธุรกิจการเงิน) เกณฑ์นี้ยังไม่ได้ทดสอบย้อนหลัง เป็นเครื่องมือช่วยคัด ไม่ใช่พอร์ตแนะนำ</p></section>
 <section><h2>เทรนด์ระยะยาว</h2><div class="bar" id="ltabs"></div><p class="mut" id="lnote"></p><div class="tw"><table id="ltab"></table></div><p id="lempty"></p><button type="button" id="lmore" hidden>แสดงเพิ่ม</button>
 <p class="warn">โอกาสกำไรนับจากการซื้อทุกสิ้นเดือนในอดีตแล้วถือครบเวลา หักต้นทุนแล้วแต่ไม่รวมปันผล ข้อมูลหุ้นมีไม่เกิน 10 ปีและส่วนใหญ่ซ้อนช่วงเวลากัน จึงไม่ใช่ความน่าจะเป็นของอนาคต ตัวกรองนี้ช่วยลดการขาดทุนหนักในการทดสอบ แต่กำไรรวมก็ลดลงด้วย</p></section></main>
 <div id="detail">
@@ -288,20 +295,63 @@ const SC={},SCE={};let bmk='all',lmk='fav',lmax=50,holds=load('sig-hold',[]),scA
 const nameOf=(m,s)=>m==='c'?'':meta?.list.find(x=>x.m===m&&x.s===s)?.n||'',cell=(...a)=>{const t=el('td');t.append(...a);return t},pill=(t,c)=>el('span',t,'pill '+c);
 const scOf=k=>{const[m,s]=un(k);return SC[m]?.map.get(s)},scOld=m=>SC[m]&&Date.now()-SC[m].at>(m==='c'?2.5:4)*864e5;
 async function loadScan(){
-  scAt=Date.now();loadMeta().then(()=>{buys();longs()},()=>{});
+  scAt=Date.now();loadFund();loadMeta().then(()=>{buys();longs()},()=>{});
   await Promise.all(Object.keys(MK).map(async m=>{try{const x=await stockFile(`scan-${m}.json?t=${Math.floor(Date.now()/3e5)}`);SC[m]={...x,map:new Map(x.rows.map(r=>[r.s,r]))};SCE[m]=''}catch(e){SCE[m]=BASES.length?(/ยังไม่มี/.test(e.message)?'ยังไม่มีผลสแกน รอ GitHub ทำงานเสร็จก่อน':'โหลดผลสแกนไม่ได้'):'ใช้ได้เมื่อเปิดผ่านลิงก์ GitHub Pages'}buys()}));
   $('hl').replaceChildren(...Object.keys(MK).flatMap(m=>(SC[m]?.rows||[]).map(r=>{const o=el('option');o.value=r.s;o.label=MK[m].name+' '+nameOf(m,r.s);return o})));longs();dlong();
 }
 function who(m,s){const b=btn(null,()=>go(m,s,'1d'),'link');b.append(el('b',short(m,s)),el('span',nameOf(m,s)||MK[m].name,'mut'));return b}
 const tabs=(id,o,cur,f)=>$(id).replaceChildren(...o.map(([k,t])=>{const b=btn(t,()=>f(k));b.setAttribute('aria-pressed',k===cur);return b}));
+// ---------- พื้นฐานและสัดส่วนพอร์ต ----------
+const SECT={'Technology':'เทคโนโลยี','Financial Services':'การเงิน','Healthcare':'สุขภาพ','Consumer Cyclical':'สินค้าฟุ่มเฟือย ค้าปลีก ท่องเที่ยว','Consumer Defensive':'อาหารและของใช้จำเป็น','Communication Services':'สื่อสารและสื่อ','Industrials':'อุตสาหกรรมและขนส่ง','Energy':'พลังงาน','Utilities':'ไฟฟ้าและสาธารณูปโภค','Basic Materials':'วัตถุดิบ','Real Estate':'อสังหาริมทรัพย์'};
+let FD=null,FDE='',P2={w1:10,w2:30,w3:0,w4:0,amt:100000,pick:[],...load('sig-port',{})},cmk='th';
+const isFund=k=>FD?.[k]&&FD[k].q!=='EQUITY',sector=k=>k.startsWith('c:')?'คริปโต':isFund(k)?'กองทุน':SECT[FD?.[k]?.sec]||'ไม่ทราบธุรกิจ';
+function fund(k){
+  if(k.startsWith('c:')||isFund(k))return{na:1,t:'ไม่ใช้กับ'+(k.startsWith('c:')?'คริปโต':'กองทุน'),c:'mut'};const f=FD?.[k];if(!f)return{na:1,t:'ไม่มีข้อมูล',c:'mut'};
+  const fin=f.sec==='Financial Services',a=[f.ni.length>=3?f.ni.every(x=>x[1]>0):f.ni.some(x=>x[1]<=0)?false:null,f.roe===null?null:f.roe>=.1,fin?true:f.de===null?null:f.de<=150];
+  return a.includes(false)?{a,f,fin,t:'ไม่ผ่าน',c:'no'}:a.includes(null)?{a,f,fin,t:'ข้อมูลไม่ครบ',c:'mut'}:{a,f,fin,ok:1,t:'ผ่าน',c:'ok'};
+}
+async function loadFund(){try{FD=await stockFile('fund.json?t='+Math.floor(Date.now()/3e5));FDE=''}catch{FDE='ยังไม่มีข้อมูลพื้นฐาน รอ GitHub ทำงานเสร็จก่อน'}longs();dlong();buys()}
+const fx=()=>P2.w4>0?P2.w4:meta?.fx||0,rate=m=>m==='th'?1:fx();
+const bar=(t,v,max,over)=>{const d=el('div',null,'hb'+(over?' over':'')),p=el('p'),b=el('div'),i=el('i');p.append(el('span',t),el('b',(v*100).toFixed(1)+'%'));i.style.width=Math.min(100,v*100)+'%';b.append(i);d.append(p,b);return d};
+// ตรวจสัดส่วน: กองทุนไม่นับเพดานต่อตัวและต่อธุรกิจ เพราะกระจายอยู่แล้ว
+function check(items,total){
+  const one={},sec={};for(const x of items){one[x.k]=(one[x.k]||0)+x.v/total;const s=sector(x.k);sec[s]=(sec[s]||0)+x.v/total}
+  const o1=Object.entries(one).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v,!isFund(k)&&v*100>P2.w1+.05]),o2=Object.entries(sec).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v,k!=='กองทุน'&&k!=='ไม่ทราบธุรกิจ'&&v*100>P2.w2+.05]);
+  const w=[...o1.filter(x=>x[2]).map(([k,v])=>`${short(...un(k))} ${(v*100).toFixed(0)}% เกินเพดานต่อตัว ${P2.w1}%`),...o2.filter(x=>x[2]).map(([k,v])=>`ธุรกิจ${k} ${(v*100).toFixed(0)}% เกินเพดานต่อธุรกิจ ${P2.w2}%`)];return{o1,o2,w};
+}
+const alerts=(id,w)=>$(id).replaceChildren(...w.map(t=>el('p',t)));
+function weights(){
+  const need=holds.some(h=>un(h.k)[0]!=='th'),a=holds.map(h=>({k:h.k,v:h.q>0&&scOf(h.k)?h.q*scOf(h.k).p*rate(un(h.k)[0]):0})),items=a.filter(x=>x.v>0),miss=a.length-items.length,total=items.reduce((v,x)=>v+x.v,0)+(+P2.w3||0);
+  $('wone').replaceChildren();$('wsec').replaceChildren();alerts('walert',[]);
+  $('wnote').textContent=!holds.length?'เพิ่มตัวที่ถืออยู่พร้อมจำนวนก่อน แล้วสัดส่วนจะขึ้นที่นี่':need&&!fx()?'ใส่อัตราแลกเปลี่ยนก่อน':(items.length?'มูลค่ารวม '+money(total)+' บาท รวมเงินสด ':'')+(miss?`มี ${miss} รายการที่ไม่ได้นับ เพราะไม่ได้ใส่จำนวนหรือไม่มีราคา`:'');
+  if(!items.length||need&&!fx())return;const c=check(items,total);alerts('walert',c.w);
+  $('wone').append(el('h3','แต่ละตัว'),...c.o1.map(([k,v,o])=>bar(short(...un(k)),v,1,o)));$('wsec').append(el('h3','แต่ละธุรกิจ'),...c.o2.map(([k,v,o])=>bar(k,v,1,o)));if(P2.w3>0)$('wsec').append(bar('เงินสด',P2.w3/total,1,0));
+}
+function pass(m){return scOld(m)?[]:(SC[m]?.rows||[]).filter(r=>r.lt?.on===1&&r.p>=r.lt.x&&(fund(key(m,r.s)).ok||isFund(key(m,r.s))))}
+function cands(){
+  tabs('ctabs',[['th','หุ้นไทย'],['us','หุ้นสหรัฐ']].map(([m,t])=>[m,t+(FD&&SC[m]?` (${pass(m).length})`:'')]),cmk,m=>{cmk=m;cands()});
+  const a=FD?pass(cmk):[],G={};for(const r of a)(G[sector(key(cmk,r.s))]??=[]).push(r);const n=(SC[cmk]?.rows||[]).filter(r=>FD?.[key(cmk,r.s)]).length;
+  $('cnote').textContent=FDE||(!FD||!SC[cmk]?SCE[cmk]||'กำลังโหลด':`ผ่าน ${a.length} จาก ${SC[cmk].rows.length} ตัว`+(n<SC[cmk].rows.length?` มีข้อมูลพื้นฐานแล้ว ${n} ตัว`:''));
+  const y=$('cbox').scrollTop;$('cbox').replaceChildren(...Object.keys(G).sort((x,z)=>x.localeCompare(z,'th')).map(s=>{const d=el('div');d.append(el('h3',s),...G[s].map(r=>{const k=key(cmk,r.s),l=el('label'),i=el('input');i.type='checkbox';i.id='p-'+k;i.checked=P2.pick.includes(k);i.onchange=()=>{P2.pick=i.checked?[...P2.pick,k]:P2.pick.filter(x=>x!==k);save('sig-port',P2);plan()};l.append(i,el('b',r.s),el('span',nameOf(cmk,r.s),'mut'));return l}));return d}));$('cbox').scrollTop=y;plan();
+}
+function plan(){
+  const p=P2.pick.filter(scOf),amt=+P2.amt||0,T=$('cplan');T.replaceChildren();alerts('calert',[]);$('csum').textContent='';
+  if(!p.length||!amt){$('csum').textContent=p.length?'ใส่จำนวนเงินก่อน':'ยังไม่ได้เลือก ติ๊กหน้าชื่อเพื่อเพิ่มในพอร์ตทดลอง';return}
+  if(p.some(k=>!k.startsWith('th:'))&&!fx()){$('csum').textContent='ใส่อัตราแลกเปลี่ยนในส่วนสัดส่วนพอร์ตก่อน';return}
+  const bad=[],items=p.map(k=>{const[m,s]=un(k),r=scOf(k),each=isFund(k)?amt/p.length:Math.min(amt/p.length,amt*P2.w1/100),lot=MK[m].lot,u=r.p*rate(m),q=Math.floor(each/u/lot+1e-9)*lot;if(!q)bad.push(`${s} เงินไม่พอซื้อขั้นต่ำ ${lot} หุ้น (${money(u*lot)} บาท)`);if(!pass(m).includes(r))bad.push(s+' ไม่ผ่านเกณฑ์ในข้อมูลล่าสุดแล้ว');return{k,m,s,r,q,v:q*u}}),used=items.reduce((v,x)=>v+x.v,0);
+  alerts('calert',[...check(items.filter(x=>x.v),amt).w,...bad]);
+  T.append(row('th',['ชื่อ','ธุรกิจ','ราคาปิด','จำนวนหุ้น','เงิน (บาท)','สัดส่วน','']),...items.map(x=>{const t=el('tr');t.append(cell(who(x.m,x.s)),cell(sector(x.k)),cell(fp(x.r.p)+' '+MK[x.m].cur),cell(fp(x.q)),cell(money(x.v)),cell(pc(x.v/amt)),cell(btn('เอาออก',()=>{P2.pick=P2.pick.filter(k=>k!==x.k);save('sig-port',P2);cands()})));return t}));
+  $('csum').textContent=`ใช้เงิน ${money(used)} บาท เหลือเงินสด ${money(amt-used)} บาท (${pc(1-used/amt)}) ยังไม่รวมค่าธรรมเนียม`+(used<amt*.98?' ที่เหลือเพราะเพดานต่อตัวและการปัดจำนวนหุ้นลง':'');
+}
+for(const[i,k]of[['w1','w1'],['w2','w2'],['w3','w3'],['w4','w4'],['camt','amt']])$(i).onchange=()=>{const v=parseFloat($(i).value);P2[k]=v>=0?v:k==='w1'?10:k==='w2'?30:0;save('sig-port',P2);longs()};
 function buys(){
   const of=m=>scOld(m)?[]:(SC[m]?.rows||[]).filter(r=>r.sig).map(r=>({m,...r})),ms=bmk==='all'?Object.keys(MK):[bmk];
   tabs('btabs',[['all','ทั้งหมด'],...Object.keys(MK).map(m=>[m,MK[m].name])].map(([k,t])=>[k,`${t} (${(k==='all'?Object.keys(MK):[k]).reduce((v,m)=>v+of(m).length,0)})`]),bmk,k=>{bmk=k;buys()});
   $('bnote').textContent=ms.map(m=>MK[m].name+' '+(SC[m]?(scOld(m)?'ข้อมูลเก่า จึงไม่แสดง ล่าสุด ':'ราคาปิด ')+when(Date.parse(SC[m].last+'T12:00:00Z'),1)+` สแกน ${SC[m].rows.length} ตัว`:SCE[m]||'กำลังโหลด')).join(' | ');
   const a=ms.flatMap(of).sort((x,y)=>x.sig[0]-y.sig[0]);$('buys').hidden=!a.length;
   $('bempty').textContent=!a.length&&ms.some(m=>SC[m]&&!scOld(m))?'วันนี้ไม่มีตัวที่เข้าเงื่อนไขซื้อ':'';
-  $('buys').replaceChildren(row('th',['ชื่อ','','สัญญาณ','ราคาปิด','ตัดขาดทุน','เป้ากำไร','อดีตของกฎนี้','เทรนด์ยาว']),...a.map(r=>{const t=el('tr'),L=r.lt||{};
-    t.append(cell(who(r.m,r.s)),cell(star(key(r.m,r.s))),cell(pill(r.sig[0]?r.sig[0]+' แท่งก่อน':'ใหม่',r.sig[0]?'wait':'up')),cell(fp(r.p)),cell(fp(r.sig[2])),cell(fp(r.sig[3])),r.bt?cell(el('span',`ชนะ ${Math.round(r.bt[1]*100)}% จาก ${r.bt[0]} ไม้`),el('br'),el('span',r.bt[2]>0?'รวมกำไร':'รวมขาดทุน',r.bt[2]>0?'ok':'no')):cell('ไม่มีข้อมูล'),cell(el('span',L.on===1?'เหนือค่าเฉลี่ย':L.on===0?'ใต้ค่าเฉลี่ย':'ข้อมูลไม่พอ',L.on===1?'ok':L.on===0?'no':'mut')));return t}));
+  $('buys').replaceChildren(row('th',['ชื่อ','','สัญญาณ','ราคาปิด','ตัดขาดทุน','เป้ากำไร','อดีตของกฎนี้','เทรนด์ยาว','พื้นฐาน']),...a.map(r=>{const t=el('tr'),L=r.lt||{};
+    t.append(cell(who(r.m,r.s)),cell(star(key(r.m,r.s))),cell(pill(r.sig[0]?r.sig[0]+' แท่งก่อน':'ใหม่',r.sig[0]?'wait':'up')),cell(fp(r.p)),cell(fp(r.sig[2])),cell(fp(r.sig[3])),r.bt?cell(el('span',`ชนะ ${Math.round(r.bt[1]*100)}% จาก ${r.bt[0]} ไม้`),el('br'),el('span',r.bt[2]>0?'รวมกำไร':'รวมขาดทุน',r.bt[2]>0?'ok':'no')):cell('ไม่มีข้อมูล'),cell(el('span',L.on===1?'เหนือค่าเฉลี่ย':L.on===0?'ใต้ค่าเฉลี่ย':'ข้อมูลไม่พอ',L.on===1?'ok':L.on===0?'no':'mut')),cell((z=>el('span',z.na?'-':z.t,z.c))(fund(key(r.m,r.s)))));return t}));
 }
 // สถานะของตัวที่ถือ: ดูเฉพาะสิ้นเดือนที่มาหลังวันซื้อ
 function hstat(h){
@@ -320,14 +370,16 @@ function longs(){
   $('nlong').textContent='ถือยาว'+(holds.length?` (${holds.length})`:'');
   $('hcards').replaceChildren(...st.map(([h,z])=>{const[m,s]=un(h.k),r=scOf(h.k),c=el('article'),t=el('div',null,'top');t.append(who(m,s),pill(z.t,z.c));t.style.alignItems='center';c.append(t);if(z.x)c.append(el('p',z.x,'act2'));
     c.append(kv('ซื้อ '+when(Date.parse(h.d+'T12:00:00Z'),1),fp(h.p)+' '+MK[m].cur));
-    if(r){const g=r.p/h.p-1;c.append(kv('ราคาปิดล่าสุด',fp(r.p)),kv('กำไรหรือขาดทุน',pc(g,1)+(h.q?` (${g>0?'+':''}${money((r.p-h.p)*h.q)})`:''),g>=0?'ok':'no'));if(r.lt?.x&&!z.sell)c.append(kv('จุดขายสิ้นเดือนนี้ ถ้าปิดต่ำกว่า',fp(r.lt.x)))}
+    if(r){const g=r.p/h.p-1;c.append(kv('ราคาปิดล่าสุด',fp(r.p)),kv('กำไรหรือขาดทุน',pc(g,1)+(h.q?` (${g>0?'+':''}${money((r.p-h.p)*h.q)})`:''),g>=0?'ok':'no'));const f=fund(h.k);if(!f.na)c.append(kv('พื้นฐาน',f.t,f.c));if(r.lt?.x&&!z.sell)c.append(kv('จุดขายสิ้นเดือนนี้ ถ้าปิดต่ำกว่า',fp(r.lt.x)))}
     c.append(btn('ลบ หรือขายแล้ว',()=>{const i=holds.indexOf(h);holds=holds.filter(x=>x!==h);save('sig-hold',holds);longs();$('undo').replaceChildren(el('span','ลบ '+s+' แล้ว '),btn('เลิกทำ',()=>{holds.splice(i,0,h);save('sig-hold',holds);$('undo').replaceChildren();longs()}))},'tf'));return c}));
   if(!holds.length)$('hcards').append(el('p','ยังไม่มีรายการ เพิ่มตัวที่ซื้อไว้ด้านล่าง แล้วเว็บจะบอกเมื่อถึงเกณฑ์ขาย'));
   tabs('ltabs',[['fav','รายการดาว'],...Object.keys(MK).map(m=>[m,MK[m].name])],lmk,k=>{lmk=k;lmax=50;longs()});
   let a=lmk==='fav'?favs.map(k=>({m:un(k)[0],s:un(k)[1],...scOf(k)})):(SC[lmk]?.rows||[]).map(r=>({m:lmk,...r}));if(lmk!=='fav')a.sort((x,y)=>(y.lt?.on??-1)-(x.lt?.on??-1)||(y.lt?.since||0)-(x.lt?.since||0));
   $('lnote').textContent=lmk==='fav'?'':SC[lmk]?`${scOld(lmk)?'ข้อมูลเก่า ':''}เหนือค่าเฉลี่ย ${a.filter(r=>r.lt?.on===1).length} จาก ${a.length} ตัว เรียงจากที่เพิ่งขึ้นเหนือค่าเฉลี่ยก่อน`:SCE[lmk]||'กำลังโหลด';
   $('lempty').textContent=lmk==='fav'&&!a.length?'ยังไม่มีรายการดาว':'';$('lmore').hidden=a.length<=lmax;$('ltab').hidden=!a.length;
-  $('ltab').replaceChildren(row('th',['ชื่อ','สถานะ','ตั้งแต่สิ้นเดือน','ราคาปิด','จุดขายสิ้นเดือนนี้','กำไรเมื่อถือ 1 ปี','3 ปี','5 ปี','เคยลงหนักสุด']),...a.slice(0,lmax).map(r=>{const t=el('tr'),L=r.lt||{},o=odds(L.w);t.append(cell(who(r.m,r.s)),cell(L.on===undefined?el('span',r.lt?'ข้อมูลไม่พอ':'ไม่มีข้อมูล','mut'):pill(L.on?'เหนือค่าเฉลี่ย':'ใต้ค่าเฉลี่ย',L.on?'up':'dn')),cell(L.since?when(L.since,1):'-'),cell(r.p?fp(r.p):'-'),cell(L.on?fp(L.x):'-'),...[0,1,2].map(i=>cell(o[i]||'-')),cell(L.dd?Math.round(L.dd*100)+'%':'-'));return t}));
+  $('ltab').replaceChildren(row('th',['ชื่อ','สถานะ','ตั้งแต่สิ้นเดือน','ราคาปิด','จุดขายสิ้นเดือนนี้','กำไรเมื่อถือ 1 ปี','3 ปี','5 ปี','เคยลงหนักสุด','พื้นฐาน']),...a.slice(0,lmax).map(r=>{const t=el('tr'),L=r.lt||{},o=odds(L.w);t.append(cell(who(r.m,r.s)),cell(L.on===undefined?el('span',r.lt?'ข้อมูลไม่พอ':'ไม่มีข้อมูล','mut'):pill(L.on?'เหนือค่าเฉลี่ย':'ใต้ค่าเฉลี่ย',L.on?'up':'dn')),cell(L.since?when(L.since,1):'-'),cell(r.p?fp(r.p):'-'),cell(L.on?fp(L.x):'-'),...[0,1,2].map(i=>cell(o[i]||'-')),cell(L.dd?Math.round(L.dd*100)+'%':'-'),cell((z=>el('span',z.na?'-':z.t,z.c))(fund(key(r.m,r.s)))));return t}));
+  for(const[i,v]of[['w1',P2.w1],['w2',P2.w2],['w3',P2.w3||''],['w4',fx()?+fx().toFixed(2):''],['camt',P2.amt||'']])if(document.activeElement!==$(i))$(i).value=v;
+  weights();cands();
 }
 $('lmore').onclick=()=>{lmax+=100;longs()};$('sellb').onclick=()=>setView('long',1);
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
@@ -343,6 +395,7 @@ function dlong(){
   if(L.on===undefined)b.append(el('p','ข้อมูลไม่ถึง 10 เดือน จึงยังบอกเทรนด์ยาวไม่ได้'));
   else b.append(kv('สถานะสิ้นเดือน '+when(L.me,1),L.on?'เหนือค่าเฉลี่ย 10 เดือน':'ใต้ค่าเฉลี่ย 10 เดือน เข้าเกณฑ์ขาย',L.on?'ok':'no'),kv('เป็นแบบนี้ตั้งแต่สิ้นเดือน',when(L.since,1)),kv(L.on?'จุดขายสิ้นเดือนนี้ ถ้าปิดต่ำกว่า':'กลับขึ้นเหนือเกณฑ์ ถ้าปิดสิ้นเดือนนี้ไม่ต่ำกว่า',fp(L.x)));
   b.append(kv('ในอดีตกำไรเมื่อถือ 1 ปี / 3 ปี / 5 ปี',o.join(' / ')),kv(`เคยลงหนักสุดใน ${L.y} ปี`,Math.round(L.dd*100)+'%'));
+  const f=fund(k);if(f.f){const y=(v,t)=>[v===null?'ไม่มีข้อมูล':t+(v?' ผ่าน':' ไม่ผ่าน'),v===null?'mut':v?'ok':'no'],N=f.f.ni;b.append(kv('พื้นฐานรวม',f.t,f.c),kv('ธุรกิจ',sector(k)),kv('กำไรสุทธิเป็นบวก',...y(f.a[0],`${N.filter(x=>x[1]>0).length} จาก ${N.length} ปี`)),kv('ROE',...y(f.a[1],pc(f.f.roe))),f.fin?kv('หนี้ต่อทุน','ไม่ใช้กับธุรกิจการเงิน','mut'):kv('หนี้ต่อทุน',...y(f.a[2],nm(f.f.de/100)+' เท่า')));if(f.f.pe>0)b.append(kv('P/E',nm(f.f.pe,1)))}else if(!k.startsWith('c:'))b.append(kv('พื้นฐาน',f.t,'mut'));
   const a=btn('บันทึกว่าถืออยู่',()=>{hold0=k;$('hs').value=V.sym;$('hp').value=r.p;$('hd').value=today();setView('long',1);$('hform').scrollIntoView({block:'center'});$('hp').focus()});a.style.marginTop='12px';b.append(a);
 }
 
