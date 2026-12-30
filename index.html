@@ -230,12 +230,12 @@ function openPanel(){
 function closePanel(){$('panel').hidden=true;$('sym').setAttribute('aria-expanded','false')}
 function found(){
   const q=$('sym').value.trim().toUpperCase().replace(/\s/g,'');
-  const a=pmk==='c'?(pairs||POP.map(s=>({s,p:NaN,ch:NaN,u:true}))).map(x=>({k:key('c',x.s),s:x.s,sub:isFinite(x.p)?fp(x.p):'',ch:x.ch})):(meta?meta.list:[]).filter(x=>x.m===pmk&&x.has).map(x=>({k:key(x.m,x.s),s:x.s,sub:x.n,ch:NaN}));
+  const a=pmk==='c'?(pairs||POP.map(s=>({s,p:NaN,ch:NaN,u:true}))).map(x=>({k:key('c',x.s),s:x.s,sub:isFinite(x.p)?fp(x.p):'',ch:x.ch})):(meta?meta.list:[]).filter(x=>x.has&&(pmk==='etf'?isEtf(x):x.m===pmk)).map(x=>({k:key(x.m,x.s),s:x.s,sub:x.n,ch:NaN}));
   if(!q)return a;const r=x=>x.s===q||x.s===q+'USDT'?0:x.s.startsWith(q)?1:2;
   return a.filter(x=>x.s.includes(q.replace('/',''))||x.sub.toUpperCase().replace(/\s/g,'').includes(q)).map((x,i)=>[x,i]).sort((a,b)=>r(a[0])-r(b[0])||a[1]-b[1]).map(x=>x[0]);
 }
 function list(){
-  $('ptabs').replaceChildren(...Object.keys(MK).map(m=>{const b=btn(MK[m].name,()=>{pmk=m;openPanel();$('plist').scrollTop=0});b.setAttribute('aria-pressed',m===pmk);return b}));
+  $('ptabs').replaceChildren(...[...Object.keys(MK),'etf'].map(m=>{const b=btn(m==='etf'?'กองทุน':MK[m].name,()=>{pmk=m;openPanel();$('plist').scrollTop=0});b.setAttribute('aria-pressed',m===pmk);return b}));
   const a=found(),err=pmk==='c'?pairErr:metaErr,ready=pmk==='c'?pairs:meta;
   $('plist').replaceChildren(...a.slice(0,80).map(x=>{const r=el('div',null,'opt'),b=btn(null,()=>go(...un(x.k)),'pick');b.append(el('b',x.s),el('span',x.sub,'mut'));if(isFinite(x.ch))b.append(el('span',pc(x.ch,1),x.ch>=0?'ok':'no'));r.append(star(x.k),b);return r}));
   $('pnote').textContent=err||(!ready?'กำลังโหลดรายชื่อ':!a.length?(pmk==='c'?'ไม่พบคู่เหรียญนี้':'ไม่พบหุ้นนี้ เพิ่มได้ในไฟล์ stocks.txt บน GitHub'):a.length>80?`แสดง 80 จาก ${a.length} รายการ พิมพ์ชื่อเพื่อค้นหา`:`${a.length} รายการ`);
@@ -245,6 +245,7 @@ $('sym').onkeydown=e=>{if(e.key==='Escape')closePanel();if(e.key==='ArrowDown'){
 $('plist').onkeydown=e=>{const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(e.key==='Escape'){closePanel();return}if(!d)return;e.preventDefault();const a=[...$('plist').querySelectorAll('.pick')],i=a.indexOf(document.activeElement)+d;i<0?$('sym').focus():a[i]?.focus()};
 $('find').onsubmit=e=>{e.preventDefault();const x=found()[0];if(x)go(...un(x.k))};
 document.addEventListener('pointerdown',e=>{if(!$('find').contains(e.target))closePanel()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});
 $('find').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('find').contains(e.relatedTarget))closePanel()});
 
 // ---------- แดชบอร์ดเหรียญที่กดดาว ----------
@@ -304,7 +305,7 @@ const tabs=(id,o,cur,f)=>$(id).replaceChildren(...o.map(([k,t])=>{const b=btn(t,
 // ---------- พื้นฐานและสัดส่วนพอร์ต ----------
 const SECT={'Technology':'เทคโนโลยี','Financial Services':'การเงิน','Healthcare':'สุขภาพ','Consumer Cyclical':'สินค้าฟุ่มเฟือย ค้าปลีก ท่องเที่ยว','Consumer Defensive':'อาหารและของใช้จำเป็น','Communication Services':'สื่อสารและสื่อ','Industrials':'อุตสาหกรรมและขนส่ง','Energy':'พลังงาน','Utilities':'ไฟฟ้าและสาธารณูปโภค','Basic Materials':'วัตถุดิบ','Real Estate':'อสังหาริมทรัพย์'};
 let FD=null,FDE='',P2={w1:10,w2:30,w3:0,w4:0,amt:100000,pick:[],...load('sig-port',{})},cmk='th';
-const isFund=k=>FD?.[k]&&FD[k].q!=='EQUITY',sector=k=>k.startsWith('c:')?'คริปโต':isFund(k)?'กองทุน':SECT[FD?.[k]?.sec]||'ไม่ทราบธุรกิจ';
+const isEtf=x=>x.m!=='c'&&(x.n||'').startsWith('กองทุน'),isFund=k=>(FD?.[k]&&FD[k].q!=='EQUITY')||nameOf(...un(k)).startsWith('กองทุน'),sector=k=>k.startsWith('c:')?'คริปโต':isFund(k)?'กองทุน':SECT[FD?.[k]?.sec]||'ไม่ทราบธุรกิจ';
 function fund(k){
   if(k.startsWith('c:')||isFund(k))return{na:1,t:'ไม่ใช้กับ'+(k.startsWith('c:')?'คริปโต':'กองทุน'),c:'mut'};const f=FD?.[k];if(!f)return{na:1,t:'ไม่มีข้อมูล',c:'mut'};
   const fin=f.sec==='Financial Services',a=[f.ni.length>=3?f.ni.every(x=>x[1]>0):f.ni.some(x=>x[1]<=0)?false:null,f.roe===null?null:f.roe>=.1,fin?true:f.de===null?null:f.de<=150];
@@ -373,9 +374,9 @@ function longs(){
     if(r){const g=r.p/h.p-1;c.append(kv('ราคาปิดล่าสุด',fp(r.p)),kv('กำไรหรือขาดทุน',pc(g,1)+(h.q?` (${g>0?'+':''}${money((r.p-h.p)*h.q)})`:''),g>=0?'ok':'no'));const f=fund(h.k);if(!f.na)c.append(kv('พื้นฐาน',f.t,f.c));if(r.lt?.x&&!z.sell)c.append(kv('จุดขายสิ้นเดือนนี้ ถ้าปิดต่ำกว่า',fp(r.lt.x)))}
     c.append(btn('ลบ หรือขายแล้ว',()=>{const i=holds.indexOf(h);holds=holds.filter(x=>x!==h);save('sig-hold',holds);longs();$('undo').replaceChildren(el('span','ลบ '+s+' แล้ว '),btn('เลิกทำ',()=>{holds.splice(i,0,h);save('sig-hold',holds);$('undo').replaceChildren();longs()}))},'tf'));return c}));
   if(!holds.length)$('hcards').append(el('p','ยังไม่มีรายการ เพิ่มตัวที่ซื้อไว้ด้านล่าง แล้วเว็บจะบอกเมื่อถึงเกณฑ์ขาย'));
-  tabs('ltabs',[['fav','รายการดาว'],...Object.keys(MK).map(m=>[m,MK[m].name])],lmk,k=>{lmk=k;lmax=50;longs()});
-  let a=lmk==='fav'?favs.map(k=>({m:un(k)[0],s:un(k)[1],...scOf(k)})):(SC[lmk]?.rows||[]).map(r=>({m:lmk,...r}));if(lmk!=='fav')a.sort((x,y)=>(y.lt?.on??-1)-(x.lt?.on??-1)||(y.lt?.since||0)-(x.lt?.since||0));
-  $('lnote').textContent=lmk==='fav'?'':SC[lmk]?`${scOld(lmk)?'ข้อมูลเก่า ':''}เหนือค่าเฉลี่ย ${a.filter(r=>r.lt?.on===1).length} จาก ${a.length} ตัว เรียงจากที่เพิ่งขึ้นเหนือค่าเฉลี่ยก่อน`:SCE[lmk]||'กำลังโหลด';
+  tabs('ltabs',[['fav','รายการดาว'],...Object.keys(MK).map(m=>[m,MK[m].name]),['etf','กองทุน']],lmk,k=>{lmk=k;lmax=50;longs()});
+  let a=lmk==='fav'?favs.map(k=>({m:un(k)[0],s:un(k)[1],...scOf(k)})):lmk==='etf'?['th','us'].flatMap(m=>(SC[m]?.rows||[]).filter(r=>isFund(key(m,r.s))).map(r=>({m,...r}))):(SC[lmk]?.rows||[]).map(r=>({m:lmk,...r}));if(lmk!=='fav')a.sort((x,y)=>(y.lt?.on??-1)-(x.lt?.on??-1)||(y.lt?.since||0)-(x.lt?.since||0));
+  $('lnote').textContent=lmk==='fav'?'':SC[lmk]||lmk==='etf'&&SC.th&&SC.us?`${scOld(lmk)?'ข้อมูลเก่า ':''}เหนือค่าเฉลี่ย ${a.filter(r=>r.lt?.on===1).length} จาก ${a.length} ตัว เรียงจากที่เพิ่งขึ้นเหนือค่าเฉลี่ยก่อน`:SCE[lmk]||'กำลังโหลด';
   $('lempty').textContent=lmk==='fav'&&!a.length?'ยังไม่มีรายการดาว':'';$('lmore').hidden=a.length<=lmax;$('ltab').hidden=!a.length;
   $('ltab').replaceChildren(row('th',['ชื่อ','สถานะ','ตั้งแต่สิ้นเดือน','ราคาปิด','จุดขายสิ้นเดือนนี้','กำไรเมื่อถือ 1 ปี','3 ปี','5 ปี','เคยลงหนักสุด','พื้นฐาน']),...a.slice(0,lmax).map(r=>{const t=el('tr'),L=r.lt||{},o=odds(L.w);t.append(cell(who(r.m,r.s)),cell(L.on===undefined?el('span',r.lt?'ข้อมูลไม่พอ':'ไม่มีข้อมูล','mut'):pill(L.on?'เหนือค่าเฉลี่ย':'ใต้ค่าเฉลี่ย',L.on?'up':'dn')),cell(L.since?when(L.since,1):'-'),cell(r.p?fp(r.p):'-'),cell(L.on?fp(L.x):'-'),...[0,1,2].map(i=>cell(o[i]||'-')),cell(L.dd?Math.round(L.dd*100)+'%':'-'),cell((z=>el('span',z.na?'-':z.t,z.c))(fund(key(r.m,r.s)))));return t}));
   for(const[i,v]of[['w1',P2.w1],['w2',P2.w2],['w3',P2.w3||''],['w4',fx()?+fx().toFixed(2):''],['camt',P2.amt||'']])if(document.activeElement!==$(i))$(i).value=v;
