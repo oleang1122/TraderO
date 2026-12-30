@@ -431,7 +431,7 @@ function val(k){
   return{z,r,w,lo:a[0],hi:a[n-1],mid,buy:mid*(1-VS.m/100),off:1-r.p/mid,wide:a[n-1]/a[0]>2.5};
 }
 const vtag=v=>v.r.p<=v.buy?['ต่ำกว่ามูลค่าเกินส่วนเผื่อ','up']:v.off>0?['ต่ำกว่ามูลค่าเล็กน้อย','wait']:['สูงกว่ามูลค่า','dn'];
-const caut=v=>[v.z.dn?'กำไรปีล่าสุดลดลงเกิน 10%':'',v.z.sp?'กำไรแกว่งมาก':'',v.wide?'3 วิธีให้ผลต่างกันมาก':''].filter(Boolean);
+const caut=v=>[v.z.dn?'กำไรปีล่าสุดลดลงเกิน 10%':'',v.z.sp?'กำไรแกว่งมาก':'',v.wide?'3 วิธีให้ผลต่างกันมาก':'',v.z.dr/v.r.p>.12?'ปันผลสูงผิดปกติ อาจจ่ายครั้งเดียว':''].filter(Boolean);
 function vis(){
   tabs('vtabs',[['th','หุ้นไทย'],['us','หุ้นสหรัฐ']],vmk,m=>{vmk=m;vmax=40;$('vsec').value='';vis()});
   for(const[i,k]of[['vm','m'],['vr','r']])if(document.activeElement!==$(i))$(i).value=VS[k];$('vf').checked=VS.f;$('vd').checked=VS.d;$('vh').checked=VS.h;$('vl').checked=VS.l;

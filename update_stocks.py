@@ -72,6 +72,19 @@ def bars(df, market):
     return rows
 
 
+def keep_newer(path, rows):
+    """บางครั้ง Yahoo ส่งวันล่าสุดมาไม่ครบ ให้เก็บแท่งที่ใหม่กว่าซึ่งเคยได้มาแล้วไว้ (ยกเว้นราคาถูกปรับ เช่น แตกพาร์)"""
+    try:
+        old = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return rows
+    last = rows[-1][0]
+    same = next((r for r in reversed(old) if r[0] == last), None)
+    if same and abs(same[4] / rows[-1][4] - 1) < 0.01:
+        return rows + [r for r in old if r[0] > last]
+    return rows
+
+
 def fetch(tickers):
     # ไม่ปรับปันผล เพื่อให้ราคาตรงกับกราฟทั่วไป (การแตกพาร์ปรับให้แล้ว)
     return yf.download(tickers, period="10y", interval="1d", auto_adjust=False, group_by="ticker", progress=False)
@@ -115,6 +128,7 @@ def main():
                     except KeyError:
                         rows = []
                     if rows:
+                        rows = keep_newer(OUT / m / f"{s}.json", rows)
                         (OUT / m / f"{s}.json").write_text(json.dumps(rows, separators=(",", ":")))
                         done.add(s)
                         # มูลค่าซื้อขายเฉลี่ยต่อวัน 20 วันทำการล่าสุด นับวันที่ไม่มีการซื้อขายเป็นศูนย์
